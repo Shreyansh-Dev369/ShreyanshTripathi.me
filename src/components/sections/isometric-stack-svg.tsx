@@ -61,12 +61,7 @@ export function IsometricStackSvg({ className }: { className?: string }) {
   const h = 11;
 
   return (
-    <div
-      className={cn(
-        "border border-rule bg-paper-elevated p-4 sm:p-5",
-        className,
-      )}
-    >
+    <div className={cn("border border-rule bg-paper-elevated p-4 sm:p-5", className)}>
       <div className="mb-3 flex items-center justify-between border-b border-rule pb-2.5">
         <span className="font-mono text-[10px] tracking-[0.1em] text-ink-subtle uppercase">
           System Stack // Exploded View

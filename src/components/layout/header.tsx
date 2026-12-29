@@ -126,7 +126,9 @@ export function Header() {
                   isActive ? "text-ink" : "text-ink-muted hover:text-ink",
                 )}
               >
-                <span className={cn("text-[10px]", isActive ? "text-ink" : "text-ink-subtle")}>
+                <span
+                  className={cn("text-[10px]", isActive ? "text-ink" : "text-ink-subtle")}
+                >
                   {section.index}
                 </span>
                 <span>{section.navLabel}</span>

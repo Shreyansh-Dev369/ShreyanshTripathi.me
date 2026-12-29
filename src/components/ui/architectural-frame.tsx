@@ -36,11 +36,22 @@ export function CornerReticles({
         : "border-rule-strong/65";
 
   return (
-    <div aria-hidden="true" className={cn("pointer-events-none absolute inset-0", className)}>
-      <span className={cn("absolute -top-px -left-px border-t-2 border-l-2", dim, color)} />
-      <span className={cn("absolute -top-px -right-px border-t-2 border-r-2", dim, color)} />
-      <span className={cn("absolute -bottom-px -left-px border-b-2 border-l-2", dim, color)} />
-      <span className={cn("absolute -right-px -bottom-px border-r-2 border-b-2", dim, color)} />
+    <div
+      aria-hidden="true"
+      className={cn("pointer-events-none absolute inset-0", className)}
+    >
+      <span
+        className={cn("absolute -top-px -left-px border-t-2 border-l-2", dim, color)}
+      />
+      <span
+        className={cn("absolute -top-px -right-px border-t-2 border-r-2", dim, color)}
+      />
+      <span
+        className={cn("absolute -bottom-px -left-px border-b-2 border-l-2", dim, color)}
+      />
+      <span
+        className={cn("absolute -right-px -bottom-px border-r-2 border-b-2", dim, color)}
+      />
     </div>
   );
 }

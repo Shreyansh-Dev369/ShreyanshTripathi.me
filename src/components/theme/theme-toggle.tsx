@@ -63,7 +63,11 @@ export function ThemeToggle({ className, compact = false }: ThemeToggleProps) {
                 className="btn-specular-accent absolute inset-0 -z-10 rounded-full border border-ink/20 bg-accent"
               />
             ) : null}
-            <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.85} aria-hidden="true" />
+            <Icon
+              className="h-3.5 w-3.5 shrink-0"
+              strokeWidth={1.85}
+              aria-hidden="true"
+            />
             {!compact ? <span>{text}</span> : null}
           </button>
         );

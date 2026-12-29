@@ -64,7 +64,10 @@ export function SystemsAccordion({
                         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule-dark pb-3.5">
                           <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.08em] text-accent uppercase">
                             <span>[{system.index} / 06]</span>
-                            <span className="h-1 w-1 rounded-full bg-accent" aria-hidden="true" />
+                            <span
+                              className="h-1 w-1 rounded-full bg-accent"
+                              aria-hidden="true"
+                            />
                             <span>Active Track</span>
                           </span>
                           <span className="font-mono text-[10px] tracking-[0.06em] text-ink-on-dark-muted uppercase">
@@ -122,7 +125,7 @@ export function SystemsAccordion({
                   className="flex min-h-[54px] w-full items-center justify-between gap-4 px-5 py-3.5 text-left font-mono text-[11px] tracking-[0.08em] text-ink-on-dark-muted uppercase transition-colors hover:text-contrast-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent lg:h-full lg:flex-col lg:px-3 lg:py-6"
                 >
                   <span className="text-accent/85 tabular-nums">[{system.index}]</span>
-                  <span className="flex-1 truncate lg:flex-none lg:whitespace-nowrap lg:[writing-mode:vertical-rl] lg:rotate-180">
+                  <span className="flex-1 truncate lg:flex-none lg:rotate-180 lg:whitespace-nowrap lg:[writing-mode:vertical-rl]">
                     {system.area}
                   </span>
                   <span className="text-contrast-ink/40 lg:hidden">+</span>

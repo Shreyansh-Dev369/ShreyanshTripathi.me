@@ -106,7 +106,11 @@ export function HeroSection() {
                   )}
                 >
                   <span>Connect directly</span>
-                  <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                  <ArrowUpRight
+                    className="h-4 w-4"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
                 </a>
 
                 <a

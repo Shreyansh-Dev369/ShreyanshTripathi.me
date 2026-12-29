@@ -108,13 +108,17 @@ export default function ExperiencePage() {
                     <dd className="text-right text-contrast-ink">{exp.type}</dd>
                   </div>
                   <div className="flex items-baseline justify-between gap-4 py-3">
-                    <dt className="type-meta shrink-0 text-contrast-ink/60">Work Areas</dt>
+                    <dt className="type-meta shrink-0 text-contrast-ink/60">
+                      Work Areas
+                    </dt>
                     <dd className="font-mono text-xs text-accent tabular-nums">
                       06 Core Tracks
                     </dd>
                   </div>
                   <div className="flex items-baseline justify-between gap-4 py-3">
-                    <dt className="type-meta shrink-0 text-contrast-ink/60">Attribution</dt>
+                    <dt className="type-meta shrink-0 text-contrast-ink/60">
+                      Attribution
+                    </dt>
                     <dd className="text-right text-contrast-ink/90">Individual + Team</dd>
                   </div>
                 </dl>

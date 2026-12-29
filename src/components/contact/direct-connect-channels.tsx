@@ -53,10 +53,7 @@ type DirectConnectChannelsProps = {
 export function DirectConnectChannels({ className }: DirectConnectChannelsProps) {
   return (
     <div
-      className={cn(
-        "relative border border-rule-strong/30 bg-paper-elevated",
-        className,
-      )}
+      className={cn("relative border border-rule-strong/30 bg-paper-elevated", className)}
     >
       <CornerReticles size="md" />
 

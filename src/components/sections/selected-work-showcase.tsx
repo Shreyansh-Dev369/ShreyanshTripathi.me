@@ -62,7 +62,11 @@ export function SelectedWorkShowcase({
                     className="btn-specular-accent absolute inset-0 -z-10 rounded-[2px] border border-ink/25 bg-accent"
                   />
                 ) : null}
-                <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.8} aria-hidden="true" />
+                <Icon
+                  className="h-3.5 w-3.5 shrink-0"
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
                 <span>{label}</span>
               </button>
             );

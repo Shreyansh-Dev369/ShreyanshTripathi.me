@@ -55,11 +55,7 @@ function BarcodeCanvas({ value }: { value: string }) {
   }, [value]);
 
   return (
-    <canvas
-      ref={ref}
-      aria-hidden="true"
-      className="h-7 w-[132px] shrink-0 opacity-90"
-    />
+    <canvas ref={ref} aria-hidden="true" className="h-7 w-[132px] shrink-0 opacity-90" />
   );
 }
 
@@ -195,11 +191,7 @@ export function HeroDossier() {
           <span className="font-mono text-[11px] font-semibold tracking-[0.08em] uppercase tabular-nums">
             Edition 2026 — Email Direct
           </span>
-          <ArrowUpRight
-            className="h-4 w-4 shrink-0"
-            strokeWidth={2}
-            aria-hidden="true"
-          />
+          <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
         </a>
       </motion.div>
 

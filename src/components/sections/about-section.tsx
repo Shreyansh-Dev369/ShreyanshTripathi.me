@@ -8,10 +8,7 @@ import {
 } from "@/data/about";
 import { siteConfig } from "@/data/site";
 import { SectionIndex } from "@/components/ui/editorial-marks";
-import {
-  ConcentricLFrames,
-  CornerReticles,
-} from "@/components/ui/architectural-frame";
+import { ConcentricLFrames, CornerReticles } from "@/components/ui/architectural-frame";
 import { EditorialReveal } from "@/components/animations/motion-primitives";
 import { IsometricStackSvg } from "@/components/sections/isometric-stack-svg";
 
