@@ -1,4 +1,5 @@
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import {
   aboutLead,
   aboutParagraphs,
@@ -133,9 +134,16 @@ export function AboutSection() {
                   />
                 </a>
               </div>
-              <span className="type-meta text-ink-subtle">
-                Extended biography coming soon
-              </span>
+              <Link
+                href="/about"
+                className="group inline-flex min-h-[40px] items-center gap-1.5 font-mono text-[11px] tracking-[0.06em] text-ink-muted uppercase underline decoration-rule-strong/40 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+              >
+                <span>Extended about page</span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
             </EditorialReveal>
           </div>
         </div>

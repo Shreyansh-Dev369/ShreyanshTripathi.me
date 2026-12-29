@@ -10,7 +10,7 @@ export const projects: readonly ProjectCaseStudy[] = [
     category: "Personal Portfolio / Creative Development",
     role: "Designer & Full-Stack Engineer",
     year: "2026",
-    statusLabel: "In Active Build",
+    statusLabel: "Feature-Complete · Local",
     theme: "editorial",
     shortDescription:
       "An archival-paper developer monograph built with Next.js App Router, strict TypeScript, Tailwind CSS v4 tokens, and restrained editorial motion — treating the portfolio itself as a disciplined engineering artifact.",
@@ -26,7 +26,7 @@ export const projects: readonly ProjectCaseStudy[] = [
     overview:
       "Most developer portfolios converge on dark-mode SaaS card templates. ShreyanshTripathi.me approaches personal presentation as an editorial engineering publication: warm archival cotton paper, carbon near-black ink, one disciplined acid-lime highlighter accent, and strong typographic hierarchy backed by strict engineering hygiene.",
     repoStatusNote:
-      "Active phased build. Navigation, Hero, About Me, Selected Work, and three case studies are implemented locally; Experience, Technical Arsenal, Beyond Engineering, Supabase Contact API, and production deployment are scheduled for subsequent phases.",
+      "All seven homepage sections, /about, /experience, /contact, three case studies, custom 404, SEO routes, and the server-only /api/contact handler are implemented locally. Live Supabase submission, resume PDF upload, and Vercel production deployment await external credentials/assets.",
     highlights: [
       {
         label: "Framework",
@@ -102,7 +102,7 @@ export const projects: readonly ProjectCaseStudy[] = [
         ],
         callout: {
           label: "Honest Scope Note",
-          body: "Production deployment to shreyanshtripathi.me and the live contact submission endpoint are not yet active. Header links for sections 04–07 remain explicitly disabled until built.",
+          body: "Production deployment to shreyanshtripathi.me, Supabase contact persistence, and the downloadable resume PDF require external credentials/assets before going live.",
         },
       },
     ],
@@ -135,19 +135,19 @@ export const projects: readonly ProjectCaseStudy[] = [
       {
         name: "Experience, Arsenal, Beyond & Contact",
         scope: "Homepage sections 04–07 and /about, /experience, /contact",
-        status: "planned",
-        note: "Scheduled for upcoming phases; not yet rendered.",
+        status: "implemented",
+        note: "All seven homepage sections and secondary routes implemented and audited.",
       },
       {
         name: "Supabase Contact API & Vercel Launch",
-        scope: "POST /api/contact, RLS migration execution, custom domain",
-        status: "planned",
-        note: "SQL migration drafted; runtime wiring pending credentials.",
+        scope: "POST /api/contact credentials, resume PDF, custom domain deploy",
+        status: "partial",
+        note: "API route, RLS migration, sitemap, robots, and OG image ready; awaiting env vars, PDF, and Vercel login.",
       },
     ],
     limitations: [
-      "Experience, Technical Arsenal, Beyond Engineering, and Contact form pages are still in upcoming phases.",
-      "No real user analytics, Lighthouse field scores, or production domain deployment exist yet.",
+      "Supabase environment variables are not configured locally, so POST /api/contact stays in email-fallback mode (503).",
+      "No resume PDF is stored at public/resume/Shreyansh-Tripathi-Resume.pdf yet, and production Vercel deployment is awaiting login/authorization.",
       "Visual compositions use bespoke CSS/SVG blueprints until approved project screenshots are supplied.",
     ],
   },

@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" | "weekly";
   }[] = [
     { path: "", priority: 1, changeFrequency: "weekly" },
+    { path: "/about", priority: 0.8, changeFrequency: "monthly" },
     { path: "/experience", priority: 0.9, changeFrequency: "monthly" },
     { path: "/projects/shreyanstripathi", priority: 0.85, changeFrequency: "monthly" },
     { path: "/projects/ageis-x", priority: 0.9, changeFrequency: "monthly" },
