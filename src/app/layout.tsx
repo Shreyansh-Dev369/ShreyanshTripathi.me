@@ -5,6 +5,8 @@ import {
   IBM_Plex_Sans,
   JetBrains_Mono,
 } from "next/font/google";
+import { SkipLink } from "@/components/layout/skip-link";
+import { PortfolioMotionProvider } from "@/components/animations/motion-primitives";
 import { siteConfig } from "@/data/site";
 import "./globals.css";
 
@@ -75,7 +77,12 @@ export default function RootLayout({
       lang="en"
       className={`${bricolage.variable} ${ibmPlexSans.variable} ${jetbrainsMono.variable} ${caveat.variable}`}
     >
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        <PortfolioMotionProvider>
+          <SkipLink />
+          {children}
+        </PortfolioMotionProvider>
+      </body>
     </html>
   );
 }
