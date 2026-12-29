@@ -74,19 +74,114 @@ export type ProjectCaseStudy = ProjectSummary & {
 };
 
 export type SkillCategoryKey =
-  | "languages"
-  | "ai-ml"
-  | "frameworks"
-  | "backend"
-  | "frontend"
-  | "databases"
-  | "tools-devops";
+  "ai-ml" | "languages" | "backend" | "frontend" | "databases-infra";
+
+export type ProficiencyLabel = "Intermediate" | "Beginner / Basic";
+
+export type SkillItem = {
+  name: string;
+  context: string;
+  proficiency?: ProficiencyLabel;
+  note?: string;
+};
 
 export type SkillGroup = {
   key: SkillCategoryKey;
   index: string;
   label: string;
-  items: readonly string[];
+  shortLabel: string;
+  summary: string;
+  layout: "ledger" | "proficiency";
+  items: readonly SkillItem[];
+};
+
+export type ExperienceTimelinePhase = {
+  index: string;
+  period: string;
+  title: string;
+  focus: string;
+  details: string;
+};
+
+export type ExperienceSystemWork = {
+  index: string;
+  area: string;
+  summary: string;
+  individualContribution: string;
+  teamContext: string;
+  tools: readonly string[];
+};
+
+export type ExperienceToolGroup = {
+  label: string;
+  tools: readonly string[];
+};
+
+export type ExperienceChallenge = {
+  index: string;
+  title: string;
+  challenge: string;
+  approach: string;
+};
+
+export type ExperienceResponsibility = {
+  label: string;
+  scope: "Individual" | "Collaborative";
+  description: string;
+};
+
+export type ExperienceEntry = {
+  id: string;
+  company: string;
+  location: string;
+  position: string;
+  shortPosition: string;
+  duration: string;
+  durationCompact: string;
+  type: string;
+  attributionNote: string;
+  intro: string;
+  companyContext: readonly string[];
+  timelineNote: string;
+  timeline: readonly ExperienceTimelinePhase[];
+  responsibilities: readonly ExperienceResponsibility[];
+  systems: readonly ExperienceSystemWork[];
+  toolGroups: readonly ExperienceToolGroup[];
+  featuredTools: readonly string[];
+  challenges: readonly ExperienceChallenge[];
+  takeaways: readonly string[];
+};
+
+export type BeyondThemeItem = {
+  title: string;
+  detail: string;
+};
+
+export type BeyondContent = {
+  introLead: string;
+  introNote: string;
+  marginNote: string;
+  openSource: {
+    index: string;
+    label: string;
+    headline: string;
+    paragraphs: readonly string[];
+    focusTracks: readonly BeyondThemeItem[];
+    honestyNote: string;
+  };
+  researchLearning: {
+    index: string;
+    label: string;
+    headline: string;
+    summary: string;
+    topics: readonly BeyondThemeItem[];
+  };
+  mindset: {
+    index: string;
+    label: string;
+    headline: string;
+    principles: readonly BeyondThemeItem[];
+  };
 };
 
 export type SiteConfig = {
