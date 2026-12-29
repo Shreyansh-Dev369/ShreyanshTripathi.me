@@ -88,33 +88,34 @@
 
 ### Metrics Mart Infoline
 
-- **Role:** Software Development Engineer Intern — AI/ML & Full-Stack Development _(per Prompt 1)_
-- **Dates:** **`[NEEDS UPDATED RESUME]`** (do not invent dates)
-- **Responsibilities, Architecture, Stack & Outcomes:** **`[NEEDS UPDATED RESUME]`** — absent from legacy `Shreyansh-Portfolio/public/myresume.pdf` (Sept 2026). Must be populated from user's latest resume PDF before publishing in Prompt 3 / Prompt 5.
+- **Location:** Mumbai, India
+- **Role:** Software Development Engineer Intern – AI/ML & Full-Stack Development
+- **Dates:** July 2026 – October 2026 _(supplied in Prompt 4)_
+- **Confirmed Work Areas:** ERP/CRM systems, business websites and web applications, chatbots and RAG-based agents, backend and application development, GoDaddy/cPanel/phpMyAdmin/MySQL hosting & database management, CI/CD and workflow improvements.
+- **Accuracy Boundaries:** Zero numerical business outcomes, sales increases, percentage improvements, team size, customer count, or traffic figures claimed; individual contributions distinguished from team-maintained systems.
 
 ---
 
-## 6. Technical Arsenal (7 Required Categories)
+## 6. Technical Arsenal (5 Categories — Prompt 4)
 
-> Compiled strictly from `myresume.pdf`, GitHub profile bio, and inspected `AgeIS-X` / `NBOS` / `Shreyansh-Portfolio` repos. Items appearing **only** in the stylized `Shreyansh-Readme` profile are flagged separately and excluded until verified.
+> Updated in Prompt 4 from the initial 7-category draft to 5 focused categories. Qualitative proficiency only (`Python` — Intermediate, `C++` — Beginner / Basic; no numeric scores).
 
-| Category                     | Verified Technologies                                                                                                                 |
-| :--------------------------- | :------------------------------------------------------------------------------------------------------------------------------------ |
-| **Programming Languages**    | Python, TypeScript, SQL, C++ _(JavaScript implicitly used in web tooling; Java intentionally omitted — see discrepancies below)_      |
-| **AI & Machine Learning**    | Scikit-learn, XGBoost, Pandas, NumPy, SciPy, NLP, TF-IDF, PyTorch _(GitHub bio)_, RAG _(GitHub bio + NBOS)_, pgvector _(NBOS)_        |
-| **Frameworks & Libraries**   | FastAPI, Next.js, React, Tailwind CSS, Django REST Framework, Flask, Pydantic, Alembic, GSAP, Motion (Framer Motion), shadcn/ui       |
-| **Backend Development**      | REST APIs, JWT Authentication, Argon2id / Session Security, RBAC & Multi-Tenant Architecture, Server-Sent Events (SSE), Rate Limiting |
-| **Frontend Development**     | Next.js App Router, React 19, TypeScript, Tailwind CSS v4, React Hook Form, Zod, Responsive & Accessible UI                           |
-| **Databases**                | PostgreSQL (`pgvector`), Redis, MongoDB, Supabase                                                                                     |
-| **Developer Tools & DevOps** | Git, GitHub, GitHub Actions, Docker, Docker Compose, CI/CD, Kubernetes, Vercel, Vitest, Playwright, ESLint, Prettier                  |
+| Category                       | Skills                                                                                                                                                                                              |
+| :----------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **AI & Machine Learning**      | Scikit-learn, NumPy, Pandas, Hugging Face Transformers, OpenCV _(verified in `CodeAlpha_HandwrittenCharacterRecognition`)_, XGBoost, LightGBM, ML Algorithms, Feature Engineering, Model Evaluation |
+| **Programming Languages**      | Python _(Intermediate)_, C++ _(Beginner / Basic)_                                                                                                                                                   |
+| **Backend Development**        | FastAPI, REST APIs, Python OOP, Asynchronous Programming, Database Integration                                                                                                                      |
+| **Frontend Development**       | Next.js, React, TypeScript, JavaScript, Tailwind CSS                                                                                                                                                |
+| **Databases & Infrastructure** | SQL, MySQL _(Metrics Mart Infoline)_, PostgreSQL _(verified: NBOS `pgvector`, AgeIS-X, Supabase)_, Docker, Git, GitHub Actions, CI/CD, Vercel, Deployment and Hosting                               |
 
 ---
 
 ## 7. Beyond Engineering
 
-- Active public builder on GitHub (`Shreyansh-Dev369`) spanning AI/ML applications, speech/vision/tabular ML experiments (`CodeAlpha_*` repos), and full-stack product architecture.
-- Continuous learning direction documented across profile/bio: AI/ML engineering, Generative AI / RAG systems, Data Structures & Algorithms, and open-source software craft.
-- **Zero fabricated claims:** Do **not** list external open-source PRs, research publications, hackathon wins, or speaking engagements unless explicitly provided and verified by the user.
+- **Open Source:** Interest in contributing to established Python and AI/ML open-source projects, with a focused learning/contribution direction around the PyTorch ecosystem and **PyTorch Ignite**. No merged PRs or accepted contributions claimed.
+- **Research & Learning:** Machine learning fundamentals, model evaluation and experimentation, AI/ML research reading, scalable backend systems, and reliable intelligent applications.
+- **Engineering Mindset:** Understanding problems before implementation, maintainable code, scalable system boundaries, practical learning, and iteration through experimentation and feedback.
+- **Zero fabricated claims:** No invented publications, awards, certifications, or research papers.
 
 ---
 

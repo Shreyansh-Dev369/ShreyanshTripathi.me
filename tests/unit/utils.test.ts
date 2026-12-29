@@ -3,6 +3,9 @@ import { cn, formatIndex, isSafeExternalUrl } from "@/lib/utils";
 import { homepageSections, plannedRoutes } from "@/data/site";
 import { aboutSnapshot, engineeringPrinciples, heroDossierRows } from "@/data/about";
 import { getAdjacentProjects, getProjectBySlug, projects } from "@/data/projects";
+import { metricsMartExperience } from "@/data/experience";
+import { skillGroups } from "@/data/skills";
+import { beyondContent } from "@/data/beyond";
 
 describe("utils", () => {
   it("merges Tailwind classes cleanly", () => {
@@ -37,12 +40,16 @@ describe("site foundation contracts", () => {
     ]);
   });
 
-  it("marks hero, about, and work as live in Prompt 3", () => {
+  it("marks hero through beyond as live and keeps contact upcoming in Prompt 4", () => {
     expect(homepageSections.filter((s) => s.status === "live").map((s) => s.id)).toEqual([
       "hero",
       "about",
       "work",
+      "experience",
+      "arsenal",
+      "beyond",
     ]);
+    expect(homepageSections.find((s) => s.id === "contact")?.status).toBe("upcoming");
   });
 
   it("defines the agreed application route map including all three case studies", () => {
@@ -114,5 +121,45 @@ describe("hero & about verified content contracts", () => {
       engineeringPrinciples,
     });
     expect(serialized).not.toMatch(/2024|2027|7\.5|Metrics Mart/i);
+  });
+});
+
+describe("experience, technical arsenal & beyond engineering contracts", () => {
+  it("records verified Metrics Mart Infoline internship details without invented metrics", () => {
+    expect(metricsMartExperience.company).toBe("Metrics Mart Infoline");
+    expect(metricsMartExperience.location).toBe("Mumbai, India");
+    expect(metricsMartExperience.duration).toBe("July 2026 – October 2026");
+    expect(metricsMartExperience.systems).toHaveLength(6);
+    expect(metricsMartExperience.challenges).toHaveLength(4);
+
+    const { attributionNote, ...content } = metricsMartExperience;
+    const serialized = JSON.stringify(content);
+    expect(serialized).not.toMatch(/\d+\s*%|sales increase|customers served/i);
+    expect(attributionNote).toMatch(/individual/i);
+  });
+
+  it("groups technical arsenal into 5 categories with honest qualitative proficiency", () => {
+    expect(skillGroups.map((g) => g.key)).toEqual([
+      "ai-ml",
+      "languages",
+      "backend",
+      "frontend",
+      "databases-infra",
+    ]);
+
+    const languages = skillGroups.find((g) => g.key === "languages")?.items ?? [];
+    expect(languages.find((l) => l.name === "Python")?.proficiency).toBe("Intermediate");
+    expect(languages.find((l) => l.name === "C++")?.proficiency).toBe("Beginner / Basic");
+
+    const dbInfra = skillGroups.find((g) => g.key === "databases-infra")?.items ?? [];
+    expect(dbInfra.some((item) => item.name === "PostgreSQL")).toBe(true);
+    expect(dbInfra.some((item) => item.name === "MySQL")).toBe(true);
+  });
+
+  it("frames open-source PyTorch Ignite interest honestly without fabricated PRs", () => {
+    const serialized = JSON.stringify(beyondContent);
+    expect(serialized).toMatch(/PyTorch Ignite/i);
+    expect(serialized).toMatch(/no merged PRs/i);
+    expect(serialized).not.toMatch(/published paper|won award|certified/i);
   });
 });
