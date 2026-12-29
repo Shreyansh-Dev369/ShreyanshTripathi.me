@@ -16,16 +16,17 @@ export function TechnicalArsenalSection() {
           <div className="lg:col-span-7">
             <SectionIndex index="05" label="Technical Arsenal" className="mb-5" />
             <h2 id="arsenal-heading" className="type-section text-ink">
-              Capabilities, <br />
-              <span className="font-medium italic">scoped with honesty</span>
+              <span className="text-ink-muted">Capabilities,</span>
+              <br />
+              <span className="font-semibold text-ink italic">scoped with honesty.</span>
             </h2>
           </div>
 
           <div className="lg:col-span-5 lg:text-right">
             <p className="max-w-[44ch] text-sm leading-[1.65] text-ink-muted sm:text-[15px] lg:ml-auto">
-              Organized by engineering layer rather than a wall of badges. No fake
-              percentage bars or inflated expertise claims — just tools connected to real
-              repositories, internship tasks, and active study.
+              Organized by engineering layer with quick category filtering and search. No
+              fake percentage bars — just tools connected to real repositories, internship
+              work, and active study.
             </p>
             <p className="type-meta mt-3 text-ink-subtle">
               [ 05 Categories · {totalSkillCount} Entries ]
@@ -33,18 +34,16 @@ export function TechnicalArsenalSection() {
           </div>
         </div>
 
-        {/* Interactive hairline ledger */}
         <EditorialReveal>
           <ArsenalLedger groups={skillGroups} totalCount={totalSkillCount} />
         </EditorialReveal>
 
-        {/* Quiet grounding note */}
         <div className="mt-8 flex flex-col gap-2 text-xs leading-relaxed text-ink-subtle sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
           <p className="max-w-[72ch]">
-            Scope key: PostgreSQL is used in NBOS (with pgvector), AgeIS-X, and this
-            portfolio&apos;s Supabase schema. MySQL, phpMyAdmin, cPanel, and GoDaddy come
-            from Metrics Mart Infoline internship work. Items noted as exploration or
-            learning are actively practiced without overstating production seniority.
+            Scope key: PostgreSQL is used in NBOS (with pgvector) and AgeIS-X. MySQL,
+            phpMyAdmin, cPanel, and GoDaddy come from Metrics Mart Infoline internship
+            work. Items noted as exploration or learning are actively practiced without
+            overstating production seniority.
           </p>
           <span className="type-meta shrink-0 text-ink-subtle">No Numeric Scores</span>
         </div>

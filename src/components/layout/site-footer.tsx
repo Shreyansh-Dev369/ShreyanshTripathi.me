@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { homepageSections, siteConfig } from "@/data/site";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-paper-subtle/60">
+    <footer className="bg-vertical-pinstripes bg-paper-subtle/60">
       <div className="editorial-container px-5 py-12 sm:px-8 lg:px-12 lg:py-14">
         <div className="grid grid-cols-1 gap-10 border-b border-rule pb-10 md:grid-cols-12">
           {/* Identity colophon */}
@@ -17,8 +18,10 @@ export function SiteFooter() {
             >
               <span
                 aria-hidden="true"
-                className="inline-block h-2.5 w-2.5 rounded-full bg-accent ring-1 ring-ink"
-              />
+                className="inline-flex h-5 w-5 items-center justify-center rounded-[2px] border border-ink/40 bg-accent font-mono text-[9px] font-bold text-accent-ink"
+              >
+                ST
+              </span>
               <span className="font-display text-lg font-semibold tracking-[-0.02em]">
                 {siteConfig.name}
               </span>
@@ -27,9 +30,12 @@ export function SiteFooter() {
               {siteConfig.role} based in {siteConfig.location}. Building intelligent
               systems, backend services, and web software with honest engineering craft.
             </p>
-            <p className="mt-3 font-mono text-[11px] tracking-[0.04em] text-ink-subtle">
-              {siteConfig.domain}
-            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-4">
+              <span className="font-mono text-[11px] tracking-[0.04em] text-ink-subtle">
+                {siteConfig.domain}
+              </span>
+              <ThemeToggle />
+            </div>
           </div>
 
           {/* Section index links */}
@@ -52,9 +58,9 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          {/* Verified external & page links */}
+          {/* Direct external & case-study links */}
           <div className="md:col-span-3">
-            <p className="type-meta mb-3 text-ink-subtle">Channels</p>
+            <p className="type-meta mb-3 text-ink-subtle">Direct Channels</p>
             <ul className="space-y-1 text-sm">
               <li>
                 <a
@@ -67,23 +73,23 @@ export function SiteFooter() {
               </li>
               <li>
                 <a
-                  href={siteConfig.links.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[36px] items-center gap-1.5 text-ink-muted transition-colors hover:text-ink"
-                >
-                  <span>GitHub</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </li>
-              <li>
-                <a
                   href={siteConfig.links.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[36px] items-center gap-1.5 text-ink-muted transition-colors hover:text-ink"
                 >
                   <span>LinkedIn</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={siteConfig.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 text-ink-muted transition-colors hover:text-ink"
+                >
+                  <span>GitHub</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </li>

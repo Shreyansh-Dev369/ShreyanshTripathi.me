@@ -174,15 +174,7 @@ function PortfolioArchitectureDiagram() {
           Vitest · Next Build
         </text>
 
-        <rect
-          x="530"
-          y="124"
-          width="210"
-          height="76"
-          stroke="#141412"
-          strokeDasharray="4 3"
-          fill="#ECE7DC"
-        />
+        <rect x="530" y="124" width="210" height="76" stroke="#141412" fill="#ECE7DC" />
         <text
           x="635"
           y="148"
@@ -191,7 +183,7 @@ function PortfolioArchitectureDiagram() {
           fontSize="10"
           fontFamily="monospace"
         >
-          PLANNED (PHASE 5)
+          DIRECT CHANNELS
         </text>
         <text
           x="635"
@@ -201,7 +193,7 @@ function PortfolioArchitectureDiagram() {
           fontSize="11"
           fontFamily="monospace"
         >
-          POST /api/contact + Zod
+          Email · LinkedIn · GitHub
         </text>
         <text
           x="635"
@@ -211,7 +203,7 @@ function PortfolioArchitectureDiagram() {
           fontSize="10"
           fontFamily="monospace"
         >
-          Supabase RLS (server-only)
+          No contact form / zero DB
         </text>
       </svg>
       <figcaption className="mt-3 border-t border-rule pt-3 font-mono text-[11px] text-ink-subtle">
@@ -224,7 +216,7 @@ function PortfolioArchitectureDiagram() {
 
 function AgeisXArchitectureDiagram() {
   return (
-    <figure className="border border-paper/20 bg-[#0d0d0b] p-4 text-paper sm:p-6">
+    <figure className="border border-rule-dark bg-[#0d0d0b] p-4 text-[#f4f2ec] sm:p-6">
       <svg
         viewBox="0 0 760 250"
         className="h-auto w-full"

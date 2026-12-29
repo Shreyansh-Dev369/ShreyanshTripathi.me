@@ -39,7 +39,7 @@ export function CaseStudyShell({ project }: { project: ProjectCaseStudy }) {
           className={cn(
             "border-b border-rule",
             isCyber
-              ? "surface-dark bg-ink text-paper"
+              ? "surface-dark bg-contrast text-contrast-ink"
               : isModular
                 ? "bg-paper-subtle/75 text-ink"
                 : "bg-paper-grid bg-paper text-ink",
@@ -73,10 +73,10 @@ export function CaseStudyShell({ project }: { project: ProjectCaseStudy }) {
                         "inline-flex min-h-[34px] items-center border px-2.5 font-mono text-[11px] uppercase transition-colors",
                         active
                           ? isCyber
-                            ? "border-accent bg-accent text-ink"
+                            ? "border-accent bg-accent text-accent-ink"
                             : "border-ink bg-ink text-paper"
                           : isCyber
-                            ? "border-paper/20 text-paper/80 hover:border-accent hover:text-accent"
+                            ? "border-contrast-ink/20 text-contrast-ink/80 hover:border-accent hover:text-accent"
                             : "border-rule-strong/30 text-ink-muted hover:border-ink hover:text-ink",
                       )}
                     >
@@ -94,10 +94,10 @@ export function CaseStudyShell({ project }: { project: ProjectCaseStudy }) {
                     className={cn(
                       "inline-flex items-center border px-2.5 py-1 font-mono text-[11px] font-medium tracking-[0.06em] uppercase",
                       isCyber
-                        ? "border-accent bg-accent text-ink"
+                        ? "border-accent bg-accent font-semibold text-accent-ink"
                         : isModular
                           ? "border-ink bg-ink text-paper"
-                          : "border-ink bg-note text-ink",
+                          : "border-rule-strong/45 bg-note text-note-ink",
                     )}
                   >
                     Case Study {project.index}
@@ -119,7 +119,7 @@ export function CaseStudyShell({ project }: { project: ProjectCaseStudy }) {
                     project.title.length > 14
                       ? "text-[clamp(2rem,4.1vw,3.6rem)]"
                       : "text-[clamp(2.5rem,6vw,5rem)]",
-                    isCyber ? "text-paper" : "text-ink",
+                    isCyber ? "text-contrast-ink" : "text-ink",
                   )}
                 >
                   {project.slug === "shreyanstripathi" ? (
@@ -147,7 +147,7 @@ export function CaseStudyShell({ project }: { project: ProjectCaseStudy }) {
                 <p
                   className={cn(
                     "mt-6 max-w-[60ch] text-base leading-[1.68] sm:text-[17px]",
-                    isCyber ? "text-paper/85" : "text-ink-muted",
+                    isCyber ? "text-contrast-ink/85" : "text-ink-muted",
                   )}
                 >
                   {project.overview}
@@ -186,7 +186,7 @@ export function CaseStudyShell({ project }: { project: ProjectCaseStudy }) {
                       }),
                       isCyber &&
                         project.liveUrl &&
-                        "border-paper/35 text-paper hover:bg-paper/10",
+                        "border-contrast-ink/35 text-contrast-ink hover:bg-contrast-ink/10",
                     )}
                   >
                     <span>View GitHub repository</span>
@@ -223,7 +223,7 @@ export function CaseStudyShell({ project }: { project: ProjectCaseStudy }) {
                   <p
                     className={cn(
                       "mt-1 text-xs leading-relaxed",
-                      isCyber ? "text-paper/75" : "text-ink-muted",
+                      isCyber ? "text-contrast-ink/75" : "text-ink-muted",
                     )}
                   >
                     {metric.context}
@@ -367,9 +367,9 @@ export function CaseStudyShell({ project }: { project: ProjectCaseStudy }) {
                   ) : null}
 
                   {section.callout ? (
-                    <aside className="mt-6 border border-ink bg-note/55 p-5">
-                      <p className="type-meta text-ink">{section.callout.label}</p>
-                      <p className="mt-2 max-w-[64ch] text-sm leading-[1.65] text-ink">
+                    <aside className="mt-6 border border-rule-strong/45 bg-note p-5 text-note-ink">
+                      <p className="type-meta">{section.callout.label}</p>
+                      <p className="mt-2 max-w-[64ch] text-sm leading-[1.65] opacity-90">
                         {section.callout.body}
                       </p>
                     </aside>

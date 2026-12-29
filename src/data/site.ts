@@ -102,6 +102,6 @@ export const plannedRoutes: readonly RouteItem[] = [
   {
     href: "/contact",
     label: "Contact",
-    description: "Validated form & direct channels",
+    description: "Direct email, LinkedIn & GitHub",
   },
 ];

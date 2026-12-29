@@ -54,7 +54,7 @@ export default function AboutPage() {
 
             <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
               <div className="min-w-0 lg:col-span-8">
-                <span className="inline-flex items-center border border-ink bg-accent px-2.5 py-1 font-mono text-[11px] font-medium tracking-[0.06em] text-ink uppercase">
+                <span className="inline-flex items-center border border-ink/30 bg-accent px-2.5 py-1 font-mono text-[11px] font-semibold tracking-[0.06em] text-accent-ink uppercase">
                   {siteConfig.role}
                 </span>
 

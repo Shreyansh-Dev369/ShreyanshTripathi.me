@@ -92,7 +92,7 @@ export const skillGroups: readonly SkillGroup[] = [
     items: [
       { name: "SQL", context: "Schema design & querying" },
       { name: "MySQL", context: "Metrics Mart · phpMyAdmin" },
-      { name: "PostgreSQL", context: "NBOS (pgvector) · AgeIS-X · Supabase" },
+      { name: "PostgreSQL", context: "NBOS (pgvector) · AgeIS-X" },
       { name: "Docker", context: "Compose stacks & reproducible dev" },
       { name: "Git", context: "Branching, reviews & hygiene" },
       { name: "GitHub Actions", context: "Lint, test & build workflows" },

@@ -26,7 +26,7 @@ export const projects: readonly ProjectCaseStudy[] = [
     overview:
       "Most developer portfolios converge on dark-mode SaaS card templates. ShreyanshTripathi.me approaches personal presentation as an editorial engineering publication: warm archival cotton paper, carbon near-black ink, one disciplined acid-lime highlighter accent, and strong typographic hierarchy backed by strict engineering hygiene.",
     repoStatusNote:
-      "All seven homepage sections, /about, /experience, /contact, three case studies, custom 404, SEO routes, and the server-only /api/contact handler are implemented locally. Live Supabase submission, resume PDF upload, and Vercel production deployment await external credentials/assets.",
+      "All seven homepage sections, /about, /experience, /contact (direct Email, LinkedIn, and GitHub), three case studies, custom 404, and SEO routes are implemented locally. Resume PDF upload and Vercel production deployment await external assets/credentials.",
     highlights: [
       {
         label: "Framework",
@@ -73,7 +73,7 @@ export const projects: readonly ProjectCaseStudy[] = [
         index: "03",
         title: "Next.js & TypeScript Architecture",
         paragraphs: [
-          "Pages and structural sections remain Server Components by default. Client Components are restricted strictly to interactive leaves: the sticky navigation drawer and scroll-spy, lightweight entrance animations, and the future validated contact form.",
+          "Pages and structural sections remain Server Components by default. Client Components are restricted strictly to interactive leaves: the sticky navigation drawer and scroll-spy, lightweight entrance animations, and the clipboard email copy button.",
           "Content lives in typed modules under src/data/ rather than an unnecessary CMS or database round-trip. Strict TypeScript with noUncheckedIndexedAccess prevents silent undefined property bugs across data maps and routes.",
         ],
         bullets: [
@@ -98,11 +98,11 @@ export const projects: readonly ProjectCaseStudy[] = [
         title: "Maintainability, Quality & Deployment Plan",
         paragraphs: [
           "Code quality gates run ESLint flat config, Prettier with Tailwind class sorting, TypeScript checking, Vitest unit contracts, and Next.js production builds via GitHub Actions CI.",
-          "Vercel deployment, sitemap/robots generation, OpenGraph cards, and the server-only Supabase contact handler (/api/contact) are intentionally staged for later phases rather than claimed early.",
+          "Vercel deployment, sitemap/robots generation, and OpenGraph cards are managed separately from the local application build. Contact stays intentionally direct via Email, LinkedIn, and GitHub without a message form or database round-trip.",
         ],
         callout: {
           label: "Honest Scope Note",
-          body: "Production deployment to shreyanshtripathi.me, Supabase contact persistence, and the downloadable resume PDF require external credentials/assets before going live.",
+          body: "Production deployment to shreyanshtripathi.me and the downloadable resume PDF require external credentials/assets before going live.",
         },
       },
     ],
@@ -139,14 +139,13 @@ export const projects: readonly ProjectCaseStudy[] = [
         note: "All seven homepage sections and secondary routes implemented and audited.",
       },
       {
-        name: "Supabase Contact API & Vercel Launch",
-        scope: "POST /api/contact credentials, resume PDF, custom domain deploy",
+        name: "Deployment & Resume Asset",
+        scope: "Resume PDF, custom domain deploy",
         status: "partial",
-        note: "API route, RLS migration, sitemap, robots, and OG image ready; awaiting env vars, PDF, and Vercel login.",
+        note: "Direct email, LinkedIn, and GitHub links plus sitemap, robots, and OG image are ready; awaiting PDF and Vercel login.",
       },
     ],
     limitations: [
-      "Supabase environment variables are not configured locally, so POST /api/contact stays in email-fallback mode (503).",
       "No resume PDF is stored at public/resume/Shreyansh-Tripathi-Resume.pdf yet, and production Vercel deployment is awaiting login/authorization.",
       "Visual compositions use bespoke CSS/SVG blueprints until approved project screenshots are supplied.",
     ],

@@ -1,32 +1,138 @@
 @import "tailwindcss";
 
+/*
+ * Dual-theme semantic tokens (Light: Archival Paper / Dark: Obsidian Monograph).
+ * Tailwind v4 @theme inline binds utility classes to dynamic CSS custom properties
+ * toggled via html[data-theme="dark" | "light"] for zero-flicker switching.
+ */
+:root {
+  color-scheme: light;
+  --container-max: 1360px;
+  --header-height: 4rem;
+
+  /* Light — Warm Muted Stone-Parchment & Carbon Ink (reduced glare, calm contrast) */
+  --bg-paper: #e5dfd3;
+  --bg-paper-subtle: #d9d2c4;
+  --bg-paper-elevated: #ece7db;
+  --fg-ink: #141412;
+  --fg-ink-muted: #3f3d38;
+  --fg-ink-subtle: #514e47;
+
+  /* Fixed High-Contrast Surface (stays deep carbon in both modes) */
+  --bg-contrast: #101214;
+  --bg-contrast-elevated: #171a1f;
+  --fg-contrast: #f4f2ec;
+  --fg-contrast-muted: #b0b4bc;
+  --border-contrast: rgb(244 242 236 / 0.14);
+
+  /* Hairlines & Texture Alphas */
+  --border-rule: rgb(20 20 18 / 0.16);
+  --border-rule-strong: rgb(20 20 18 / 0.82);
+  --grid-line: rgb(20 20 18 / 0.058);
+  --ruled-line: rgb(20 20 18 / 0.065);
+  --hatch-line: rgb(20 20 18 / 0.095);
+  --pinstripe-line: rgb(20 20 18 / 0.06);
+
+  /* Signature Signal Accent (paired with --fg-accent-ink for >12:1 contrast) */
+  --bg-accent: #cfe338;
+  --bg-accent-hover: #c0d42a;
+  --fg-accent-ink: #141412;
+  --bg-highlight-stop: #cfe338;
+  --bg-note: #e8d574;
+  --fg-note-ink: #141412;
+
+  /* Semantic Status */
+  --fg-status-ok: #215234;
+  --fg-status-warn: #7a4f0e;
+  --fg-status-error: #992a1f;
+  --fg-status-info: #233f56;
+
+  /* Specular Keycap Button Highlights */
+  --btn-primary-highlight: inset 0 1px 0 rgb(255 255 255 / 0.22);
+  --btn-accent-highlight: inset 0 1px 0 rgb(255 255 255 / 0.45);
+  --btn-secondary-highlight: inset 0 1px 0 rgb(255 255 255 / 0.38);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Dark — Architectural Obsidian Monograph & Crisp Warm Ivory */
+  --bg-paper: #0a0b0d;
+  --bg-paper-subtle: #111317;
+  --bg-paper-elevated: #16191f;
+  --fg-ink: #f3f1eb;
+  --fg-ink-muted: #a6aab3;
+  --fg-ink-subtle: #8b909a;
+
+  /* High-Contrast Band (subtle tonal step from #0a0b0d with crisp hairline borders) */
+  --bg-contrast: #0f1115;
+  --bg-contrast-elevated: #161920;
+  --fg-contrast: #f3f1eb;
+  --fg-contrast-muted: #a6aab3;
+  --border-contrast: rgb(243 241 235 / 0.13);
+
+  /* Hairlines & Texture Alphas */
+  --border-rule: rgb(243 241 235 / 0.105);
+  --border-rule-strong: rgb(243 241 235 / 0.72);
+  --grid-line: rgb(243 241 235 / 0.036);
+  --ruled-line: rgb(243 241 235 / 0.042);
+  --hatch-line: rgb(243 241 235 / 0.068);
+  --pinstripe-line: rgb(243 241 235 / 0.042);
+
+  /* Signature Signal Accent — razor-sharp on obsidian */
+  --bg-accent: #ddf247;
+  --bg-accent-hover: #e7f86a;
+  --fg-accent-ink: #0f110c;
+  --bg-highlight-stop: rgb(221 242 71 / 0.28);
+  --bg-note: #1c2015;
+  --fg-note-ink: #f0f5c4;
+
+  /* Semantic Status (AA+ on dark obsidian) */
+  --fg-status-ok: #4ade80;
+  --fg-status-warn: #f5b942;
+  --fg-status-error: #f87171;
+  --fg-status-info: #7dd3fc;
+
+  /* Specular Keycap Button Highlights */
+  --btn-primary-highlight: inset 0 1px 0 rgb(255 255 255 / 0.52);
+  --btn-accent-highlight: inset 0 1px 0 rgb(255 255 255 / 0.62);
+  --btn-secondary-highlight: inset 0 1px 0 rgb(255 255 255 / 0.09);
+}
+
 @theme inline {
-  /* Palette — Archival Paper & Carbon Ink */
-  --color-paper: #f6f3ec;
-  --color-paper-subtle: #ece7dc;
-  --color-paper-elevated: #fbf9f4;
-  --color-ink: #141412;
-  --color-ink-muted: #52504a;
-  --color-ink-subtle: #66635b;
-  --color-ink-on-dark-muted: #b8b3a7;
+  /* Dynamic semantic tokens bound to CSS vars */
+  --color-paper: var(--bg-paper);
+  --color-paper-subtle: var(--bg-paper-subtle);
+  --color-paper-elevated: var(--bg-paper-elevated);
+  --color-ink: var(--fg-ink);
+  --color-ink-muted: var(--fg-ink-muted);
+  --color-ink-subtle: var(--fg-ink-subtle);
 
-  /* Borders & Hairline Rules */
-  --color-rule: rgb(20 20 18 / 0.14);
-  --color-rule-strong: rgb(20 20 18 / 0.85);
-  --color-rule-dark: rgb(246 243 236 / 0.16);
+  /* Fixed dark contrast surface tokens (safe in BOTH themes) */
+  --color-contrast: var(--bg-contrast);
+  --color-contrast-elevated: var(--bg-contrast-elevated);
+  --color-contrast-ink: var(--fg-contrast);
+  --color-ink-on-dark-muted: var(--fg-contrast-muted);
+  --color-rule-dark: var(--border-contrast);
 
-  /* Accent — Restrained Highlighter System */
-  --color-accent: #ddf247;
-  --color-accent-hover: #cbe030;
-  --color-note: #f4e48e;
+  /* Borders */
+  --color-rule: var(--border-rule);
+  --color-rule-strong: var(--border-rule-strong);
 
-  /* Semantic Status (Forms & Case Studies) */
-  --color-status-ok: #2f5e41;
-  --color-status-warn: #8a5a12;
-  --color-status-error: #a83226;
-  --color-status-info: #2c4a63;
+  /* Accent & Field Note */
+  --color-accent: var(--bg-accent);
+  --color-accent-hover: var(--bg-accent-hover);
+  --color-accent-ink: var(--fg-accent-ink);
+  --color-note: var(--bg-note);
+  --color-note-ink: var(--fg-note-ink);
 
-  /* Typography — bound to next/font/google variables on <html> */
+  /* Status */
+  --color-status-ok: var(--fg-status-ok);
+  --color-status-warn: var(--fg-status-warn);
+  --color-status-error: var(--fg-status-error);
+  --color-status-info: var(--fg-status-info);
+
+  /* Typography */
   --font-display:
     var(--font-bricolage), "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --font-sans:
@@ -46,17 +152,11 @@
   --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
 }
 
-:root {
-  color-scheme: light;
-  --container-max: 1360px;
-  --header-height: 4rem;
-}
-
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + 1rem);
-  background-color: var(--color-paper);
-  color: var(--color-ink);
+  background-color: var(--bg-paper);
+  color: var(--fg-ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -64,31 +164,33 @@ html {
 
 body {
   min-height: 100svh;
-  background-color: var(--color-paper);
-  color: var(--color-ink);
+  background-color: var(--bg-paper);
+  color: var(--fg-ink);
   font-family: var(--font-sans);
   overflow-x: clip;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
 }
 
 ::selection {
-  background-color: var(--color-accent);
-  color: var(--color-ink);
+  background-color: var(--bg-accent);
+  color: var(--fg-accent-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-ink);
+  outline: 2px solid var(--fg-ink);
   outline-offset: 2px;
 }
 
-/* On deep ink contrast bands, switch focus ring to highlighter accent */
 .surface-dark :focus-visible {
-  outline-color: var(--color-accent);
+  outline-color: var(--bg-accent);
 }
 
 /* Editorial Typographic Helpers */
 .type-hero {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 8.2vw, 7.25rem);
+  font-size: clamp(2.9rem, 7.6vw, 6.75rem);
   line-height: 0.94;
   letter-spacing: -0.04em;
   font-weight: 700;
@@ -96,15 +198,15 @@ body {
 
 .type-section {
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 4.8vw, 4.25rem);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.15rem, 4.6vw, 4.1rem);
+  line-height: 0.99;
+  letter-spacing: -0.032em;
   font-weight: 600;
 }
 
 .type-project {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  font-size: clamp(1.75rem, 3.1vw, 2.65rem);
   line-height: 1.04;
   letter-spacing: -0.025em;
   font-weight: 600;
@@ -126,11 +228,11 @@ body {
   font-weight: 500;
 }
 
-/* Archival Paper Surface Textures */
+/* Architectural Surface Textures (dual-theme aware) */
 .bg-paper-grid {
   background-image:
-    linear-gradient(to right, rgb(20 20 18 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(20 20 18 / 0.045) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -138,17 +240,37 @@ body {
   background-image: linear-gradient(
     to bottom,
     transparent calc(100% - 1px),
-    rgb(20 20 18 / 0.055) 1px
+    var(--ruled-line) 1px
   );
   background-size: 100% 32px;
 }
 
-/* Restrained Marker-Swipe Highlight */
+.bg-diagonal-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--hatch-line),
+    var(--hatch-line) 1px,
+    transparent 1px,
+    transparent 10px
+  );
+}
+
+.bg-vertical-pinstripes {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--pinstripe-line),
+    var(--pinstripe-line) 1px,
+    transparent 1px,
+    transparent 24px
+  );
+}
+
+/* Marker-swipe highlight (auto-softens in Dark Mode for razor-sharp readability) */
 .highlighter-mark {
   background-image: linear-gradient(
     to top,
-    var(--color-accent) 0%,
-    var(--color-accent) 32%,
+    var(--bg-highlight-stop) 0%,
+    var(--bg-highlight-stop) 32%,
     transparent 32%
   );
   padding-inline: 0.06em;
@@ -156,8 +278,61 @@ body {
   -webkit-box-decoration-break: clone;
 }
 
+html[data-theme="dark"] .highlighter-mark {
+  color: var(--bg-accent);
+  background-image: linear-gradient(
+    to top,
+    rgb(221 242 71 / 0.22) 0%,
+    rgb(221 242 71 / 0.22) 26%,
+    transparent 26%
+  );
+}
+
+/* Tactile Keycap Specular Surface Helpers */
+.btn-specular-primary {
+  box-shadow: var(--btn-primary-highlight);
+  background-image: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.14),
+    rgb(255 255 255 / 0.02) 45%,
+    transparent
+  );
+}
+
+.btn-specular-accent {
+  box-shadow: var(--btn-accent-highlight);
+  background-image: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.34),
+    rgb(255 255 255 / 0.06) 45%,
+    transparent
+  );
+}
+
+.btn-specular-secondary {
+  box-shadow: var(--btn-secondary-highlight);
+}
+
+/* Subtle horizontal marquee (pauses on hover & off under reduced motion) */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
 .editorial-rule {
-  border-color: var(--color-rule);
+  border-color: var(--border-rule);
 }
 
 .editorial-container {
@@ -169,6 +344,10 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .animate-marquee {
+    animation: none;
   }
 
   *,

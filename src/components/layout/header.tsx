@@ -6,6 +6,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { homepageSections, siteConfig } from "@/data/site";
 import { ScrollProgressRail } from "@/components/animations/scroll-progress-rail";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -38,7 +39,6 @@ export function Header() {
     if (!isHome) return;
 
     const liveIds = homepageSections.filter((s) => s.status === "live").map((s) => s.id);
-
     const targets = liveIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -85,20 +85,22 @@ export function Header() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 h-16 w-full border-b bg-paper transition-colors duration-200",
-        scrolled || menuOpen ? "border-rule-strong/25" : "border-rule",
+        "sticky top-0 z-50 h-16 w-full border-b bg-paper/82 backdrop-blur-lg transition-colors duration-200",
+        scrolled || menuOpen ? "border-rule-strong/30" : "border-rule",
       )}
     >
-      <div className="editorial-container flex h-full items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
+      <div className="editorial-container flex h-full items-center justify-between gap-3 px-5 sm:px-8 lg:px-12">
         <a
           href={isHome ? "#hero" : "/#hero"}
           onClick={closeMenu}
-          className="group inline-flex min-h-[44px] items-center gap-2.5 text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+          className="group inline-flex min-h-[44px] shrink-0 items-center gap-2.5 text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
         >
           <span
-            className="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-accent ring-1 ring-ink transition-transform duration-200 group-hover:scale-110"
+            className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] border border-ink/40 bg-accent font-mono text-[9px] font-bold text-accent-ink transition-transform duration-200 group-hover:scale-105"
             aria-hidden="true"
-          />
+          >
+            ST
+          </span>
           <span className="font-display text-[15px] font-semibold tracking-[-0.02em] sm:text-base">
             {siteConfig.name}
           </span>
@@ -114,55 +116,52 @@ export function Header() {
               (isProjectPage && section.id === "work") ||
               (isExperiencePage && section.id === "experience");
 
-            if (section.status === "upcoming") {
-              return (
-                <span
-                  key={section.id}
-                  aria-disabled="true"
-                  title={`${section.label} — coming soon`}
-                  className="inline-flex cursor-default items-center gap-1.5 text-[13px] text-ink-subtle/80 select-none"
-                >
-                  <span className="font-mono text-[10px] tracking-[0.04em]">
-                    {section.index}
-                  </span>
-                  <span>{section.navLabel}</span>
-                  <span className="sr-only"> (upcoming section)</span>
-                </span>
-              );
-            }
-
             return (
               <a
                 key={section.id}
                 href={isHome ? `#${section.id}` : `/#${section.id}`}
                 aria-current={isActive ? "true" : undefined}
                 className={cn(
-                  "group relative inline-flex min-h-[40px] items-center gap-1.5 text-[13px] font-medium whitespace-nowrap transition-colors",
+                  "group relative inline-flex min-h-[40px] items-center gap-1.5 font-mono text-[11px] tracking-[0.06em] whitespace-nowrap uppercase transition-colors",
                   isActive ? "text-ink" : "text-ink-muted hover:text-ink",
                 )}
               >
-                <span className="font-mono text-[10px] tracking-[0.04em] text-ink-subtle">
+                <span className={cn("text-[10px]", isActive ? "text-ink" : "text-ink-subtle")}>
                   {section.index}
                 </span>
                 <span>{section.navLabel}</span>
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "absolute right-0 bottom-1.5 left-0 h-[1.5px] origin-left bg-ink transition-transform duration-200",
-                    isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
-                  )}
-                />
+                {isActive ? (
+                  <motion.span
+                    layoutId="header-nav-underline"
+                    transition={
+                      prefersReduced
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 420, damping: 34 }
+                    }
+                    aria-hidden="true"
+                    className="absolute right-0 bottom-1.5 left-0 h-[1.5px] bg-accent"
+                  />
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-0 bottom-1.5 left-0 h-[1.5px] origin-left scale-x-0 bg-ink/40 transition-transform duration-200 group-hover:scale-x-100"
+                  />
+                )}
               </a>
             );
           })}
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2 sm:gap-2.5">
+          {/* Compact theme switch on mobile/sm, labeled switch on xl */}
+          <ThemeToggle compact className="xl:hidden" />
+          <ThemeToggle className="hidden xl:inline-flex" />
+
           <a
             href={
               isHome ? "#contact" : isContactPage ? "#contact-page-title" : "/#contact"
             }
-            aria-label={`Jump to contact section`}
+            aria-label="Jump to direct contact channels"
             className={cn(
               buttonVariants({
                 variant:
@@ -174,7 +173,7 @@ export function Header() {
               "hidden sm:inline-flex",
             )}
           >
-            <span>Contact</span>
+            <span>Connect</span>
             <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
           </a>
 
@@ -185,7 +184,7 @@ export function Header() {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[2px] border border-rule-strong/30 text-ink transition-colors hover:bg-paper-subtle lg:hidden"
+            className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-[3px] border border-rule-strong/30 bg-paper-elevated/60 text-ink transition-colors hover:bg-paper-subtle lg:hidden"
           >
             {menuOpen ? (
               <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
@@ -209,7 +208,10 @@ export function Header() {
           >
             <div className="editorial-container flex min-h-full flex-col justify-between px-5 py-8 sm:px-8">
               <div>
-                <p className="type-meta mb-4 text-ink-subtle">Homepage Index (01–07)</p>
+                <div className="mb-4 flex items-center justify-between">
+                  <p className="type-meta text-ink-subtle">Homepage Index (01–07)</p>
+                  <ThemeToggle />
+                </div>
                 <ol className="divide-y divide-rule border-y border-rule">
                   {homepageSections.map((section) => {
                     const isCurrent =
@@ -218,49 +220,30 @@ export function Header() {
                       (isExperiencePage && section.id === "experience") ||
                       (isContactPage && section.id === "contact");
 
-                    if (section.status === "live") {
-                      return (
-                        <li key={section.id}>
-                          <a
-                            href={isHome ? `#${section.id}` : `/#${section.id}`}
-                            onClick={closeMenu}
-                            aria-current={isCurrent ? "true" : undefined}
-                            className="flex min-h-[56px] items-center justify-between gap-4 py-3 text-ink transition-colors hover:text-ink-muted"
-                          >
-                            <span className="flex items-baseline gap-4">
-                              <span className="type-meta text-ink-subtle">
-                                [{section.index}]
-                              </span>
-                              <span className="font-display text-2xl font-semibold tracking-[-0.02em]">
-                                {section.navLabel}
-                              </span>
-                            </span>
-                            {isCurrent ? (
-                              <span className="type-meta bg-accent px-1.5 py-0.5 text-ink">
-                                Here
-                              </span>
-                            ) : (
-                              <span className="type-meta text-ink-subtle">Jump</span>
-                            )}
-                          </a>
-                        </li>
-                      );
-                    }
-
                     return (
                       <li key={section.id}>
-                        <div
-                          aria-disabled="true"
-                          className="flex min-h-[56px] items-center justify-between gap-4 py-3 text-ink-subtle"
+                        <a
+                          href={isHome ? `#${section.id}` : `/#${section.id}`}
+                          onClick={closeMenu}
+                          aria-current={isCurrent ? "true" : undefined}
+                          className="flex min-h-[56px] items-center justify-between gap-4 py-3 text-ink transition-colors hover:text-ink-muted"
                         >
                           <span className="flex items-baseline gap-4">
-                            <span className="type-meta">[{section.index}]</span>
-                            <span className="font-display text-2xl font-medium tracking-[-0.02em]">
+                            <span className="type-meta text-ink-subtle">
+                              [{section.index}]
+                            </span>
+                            <span className="font-display text-2xl font-semibold tracking-[-0.02em]">
                               {section.navLabel}
                             </span>
                           </span>
-                          <span className="type-meta">Soon</span>
-                        </div>
+                          {isCurrent ? (
+                            <span className="type-meta bg-accent px-1.5 py-0.5 text-accent-ink">
+                              Here
+                            </span>
+                          ) : (
+                            <span className="type-meta text-ink-subtle">Jump</span>
+                          )}
+                        </a>
                       </li>
                     );
                   })}
@@ -276,20 +259,11 @@ export function Header() {
                     "w-full justify-between",
                   )}
                 >
-                  <span>Start a conversation</span>
+                  <span>Email directly</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
 
                 <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink-muted">
-                  <a
-                    href={siteConfig.links.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 underline decoration-rule-strong/50 underline-offset-4 hover:text-ink"
-                  >
-                    GitHub
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
                   <a
                     href={siteConfig.links.linkedin}
                     target="_blank"
@@ -297,6 +271,15 @@ export function Header() {
                     className="inline-flex items-center gap-1 underline decoration-rule-strong/50 underline-offset-4 hover:text-ink"
                   >
                     LinkedIn
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={siteConfig.links.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 underline decoration-rule-strong/50 underline-offset-4 hover:text-ink"
+                  >
+                    GitHub
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 </div>

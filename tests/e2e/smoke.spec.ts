@@ -45,14 +45,26 @@ test("homepage renders all seven sections in order with exactly three featured p
   ]);
 });
 
-test("contact page renders active contact form or fallback and downloadable resume PDF", async ({
+test("contact page renders direct email, LinkedIn, and GitHub links without a message form", async ({
   page,
 }) => {
   await page.goto("/contact");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("conversation");
-  await expect(
-    page.getByRole("link", { name: /dev\.shreyansh369@gmail\.com/i }).first(),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("directly");
+  await expect(page.getByRole("link", { name: /Email directly/i })).toHaveAttribute(
+    "href",
+    "mailto:dev.shreyansh369@gmail.com",
+  );
+  await expect(page.getByRole("link", { name: /Connect on LinkedIn/i })).toHaveAttribute(
+    "href",
+    "https://www.linkedin.com/in/shreyansh369",
+  );
+  await expect(page.getByRole("link", { name: /Connect on GitHub/i })).toHaveAttribute(
+    "href",
+    "https://github.com/Shreyansh-Dev369",
+  );
+
+  await expect(page.locator("form")).toHaveCount(0);
+  await expect(page.locator("textarea")).toHaveCount(0);
 
   const resumeLink = page.getByRole("link", { name: /Download Resume \(PDF\)/i });
   await expect(resumeLink).toBeVisible();
@@ -60,12 +72,6 @@ test("contact page renders active contact form or fallback and downloadable resu
     "href",
     "/resume/Shreyansh-Tripathi-Resume.pdf",
   );
-
-  const activeBadge = page.getByText("Active", { exact: true });
-  const fallbackNotice = page.getByText(
-    /Online form submissions are not configured yet/i,
-  );
-  await expect(activeBadge.or(fallbackNotice)).toBeVisible();
 });
 
 test("navigation anchors resolve to live homepage sections", async ({ page }) => {

@@ -78,7 +78,7 @@ function PortfolioSpecimenVisual({
       {/* Palette strip */}
       <div className="grid grid-cols-4 gap-2 border-t border-rule pt-3">
         {[
-          { hex: "#F6F3EC", label: "Paper", bg: "bg-paper border border-rule-strong/30" },
+          { hex: "#E5DFD3", label: "Paper", bg: "bg-paper border border-rule-strong/30" },
           { hex: "#141412", label: "Ink", bg: "bg-ink" },
           { hex: "#DDF247", label: "Accent", bg: "bg-accent border border-ink/40" },
           { hex: "#F4E48E", label: "Note", bg: "bg-note border border-ink/25" },
@@ -105,7 +105,7 @@ function AgeisXPipelineVisual({
   return (
     <div
       className={cn(
-        "relative flex flex-col justify-between overflow-hidden border border-paper/20 bg-[#0d0d0b] p-5 text-paper sm:p-6",
+        "relative flex flex-col justify-between overflow-hidden border border-rule-dark bg-[#0d0d0b] p-5 text-[#f4f2ec] sm:p-6",
         compact ? "min-h-[250px] sm:min-h-[280px]" : "min-h-[290px] sm:min-h-[340px]",
         className,
       )}
@@ -262,8 +262,8 @@ function AgeisXPipelineVisual({
       </svg>
 
       {/* Honest benchmark context row */}
-      <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-paper/15 pt-3 font-mono text-[10px] uppercase">
-        <span className="text-paper">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-rule-dark pt-3 font-mono text-[10px] uppercase">
+        <span className="text-[#f4f2ec]">
           <strong className="text-accent">95.20%</strong> Acc ·{" "}
           <strong className="text-accent">0.9909</strong> ROC-AUC
         </span>
@@ -323,7 +323,7 @@ function NbosModularVisual({
         </div>
 
         {/* AI / RAG layer */}
-        <div className="flex items-center justify-between border border-ink bg-accent px-3 py-2 font-mono text-[10px] font-medium text-ink uppercase">
+        <div className="flex items-center justify-between border border-ink/35 bg-accent px-3 py-2 font-mono text-[10px] font-semibold text-accent-ink uppercase">
           <span>AI Assistant · pgvector RAG</span>
           <span>Approval Gate</span>
         </div>

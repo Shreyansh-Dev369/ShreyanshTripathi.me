@@ -15,7 +15,7 @@ export default function NotFound() {
           className="bg-paper-grid border-b border-rule bg-paper"
         >
           <div className="editorial-container px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32">
-            <span className="inline-flex items-center border border-ink bg-accent px-2.5 py-1 font-mono text-[11px] font-medium tracking-[0.06em] text-ink uppercase">
+            <span className="inline-flex items-center border border-ink/30 bg-accent px-2.5 py-1 font-mono text-[11px] font-semibold tracking-[0.06em] text-accent-ink uppercase">
               Error 404
             </span>
 

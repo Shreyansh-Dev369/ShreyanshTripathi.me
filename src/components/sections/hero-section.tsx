@@ -1,20 +1,27 @@
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { heroDisciplines } from "@/data/about";
 import { siteConfig } from "@/data/site";
 import { buttonVariants } from "@/components/ui/button";
 import { HandAsterisk, SectionIndex } from "@/components/ui/editorial-marks";
 import { HeroEntrance } from "@/components/animations/motion-primitives";
+import { RotatingRoleWord } from "@/components/animations/rotating-role-word";
+import { HeroAmbientCanvas } from "@/components/sections/hero-ambient-canvas";
 import { HeroDossier } from "@/components/sections/hero-dossier";
 import { cn } from "@/lib/utils";
+
+const roleCycle = [siteConfig.role, ...siteConfig.supportingRoles] as const;
 
 export function HeroSection() {
   return (
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="bg-paper-grid relative overflow-x-clip border-b border-rule"
+      className="bg-paper-grid relative overflow-x-clip border-b border-rule bg-paper"
     >
-      {/* Subtle oversized typographic watermark behind the drafting grid */}
+      {/* Ambient interactive coordinate/node canvas behind the drafting grid */}
+      <HeroAmbientCanvas />
+
+      {/* Subtle oversized typographic watermark */}
       <span
         aria-hidden="true"
         className="pointer-events-none absolute -top-10 -left-6 font-display text-[clamp(11rem,26vw,26rem)] leading-none font-bold tracking-[-0.06em] text-ink/[0.032] select-none"
@@ -25,7 +32,11 @@ export function HeroSection() {
       <div className="editorial-container relative px-5 sm:px-8 lg:px-12">
         {/* Top edition metadata line */}
         <div className="flex items-center justify-between gap-4 border-b border-rule py-3.5">
-          <span className="type-meta truncate text-ink-subtle">
+          <span className="type-meta flex items-center gap-2 truncate text-ink-subtle">
+            <span
+              className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-accent ring-1 ring-ink/40"
+              aria-hidden="true"
+            />
             <span className="hidden sm:inline">Monograph // </span>
             {siteConfig.domain}
           </span>
@@ -55,27 +66,27 @@ export function HeroSection() {
               </div>
             </HeroEntrance>
 
-            {/* Supporting identity strip */}
+            {/* Supporting identity strip with crisp vertical role ticker */}
             <HeroEntrance delay={0.1}>
-              <div className="mt-7 flex flex-wrap items-center gap-2.5 sm:mt-8">
-                <span className="inline-flex items-center border border-ink bg-accent px-3 py-1 font-mono text-[11px] font-medium tracking-[0.06em] text-ink uppercase">
-                  {siteConfig.role}
+              <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
+                <span className="btn-specular-accent inline-flex min-h-[28px] items-center border border-ink/25 bg-accent px-3 py-1 font-mono text-[11px] font-semibold tracking-[0.06em] text-accent-ink uppercase">
+                  <RotatingRoleWord words={roleCycle} />
                 </span>
                 <span className="font-mono text-[11px] leading-relaxed tracking-[0.05em] text-ink-muted uppercase sm:text-xs">
-                  {siteConfig.supportingRoles.join(" · ")}
+                  Python · FastAPI · Next.js · Applied ML
                 </span>
               </div>
             </HeroEntrance>
 
             <HeroEntrance delay={0.14}>
-              <p className="mt-6 max-w-[54ch] text-lg leading-[1.55] font-normal tracking-[-0.01em] text-ink sm:text-[1.35rem]">
-                {siteConfig.positioning}
+              <p className="mt-6 max-w-[54ch] text-lg leading-[1.55] font-normal tracking-[-0.01em] text-ink-muted sm:text-[1.3rem]">
+                <span className="text-ink">{siteConfig.positioning}</span>
               </p>
             </HeroEntrance>
 
             {/* Primary & secondary CTAs */}
             <HeroEntrance delay={0.18}>
-              <div className="mt-8 flex flex-wrap items-center gap-3.5 sm:mt-10">
+              <div className="mt-8 flex flex-wrap items-center gap-3 sm:mt-10">
                 <a
                   href="#work"
                   className={cn(
@@ -94,8 +105,8 @@ export function HeroSection() {
                     "w-full justify-between sm:w-auto sm:justify-center",
                   )}
                 >
-                  <span>Contact me</span>
-                  <ArrowDown className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                  <span>Connect directly</span>
+                  <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                 </a>
 
                 <a
@@ -111,9 +122,29 @@ export function HeroSection() {
                 </a>
               </div>
             </HeroEntrance>
+
+            {/* Architectural 3-cell hairline bar (mirroring command-center framing) */}
+            <HeroEntrance delay={0.22}>
+              <div className="mt-9 grid max-w-[580px] grid-cols-3 divide-x divide-rule border border-rule bg-paper-elevated/75 backdrop-blur-xs">
+                {[
+                  { value: "03", label: "Case Studies" },
+                  { value: "06", label: "Intern Tracks" },
+                  { value: "05", label: "Tech Layers" },
+                ].map((item) => (
+                  <div key={item.label} className="px-3.5 py-3 sm:px-5 sm:py-3.5">
+                    <p className="font-display text-xl leading-none font-bold tracking-[-0.03em] text-ink tabular-nums sm:text-2xl">
+                      {item.value}
+                    </p>
+                    <p className="mt-1 font-mono text-[9.5px] tracking-[0.06em] text-ink-subtle uppercase sm:text-[10px]">
+                      {item.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </HeroEntrance>
           </div>
 
-          {/* Right visual artifact — anchored directly to top hairline on desktop */}
+          {/* Right visual artifact — interactive 3D-tilt Field Pass with barcode */}
           <div className="w-full lg:col-span-5 lg:self-start xl:col-span-4">
             <HeroDossier />
           </div>

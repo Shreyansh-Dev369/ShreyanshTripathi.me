@@ -45,7 +45,7 @@ export function CopyEmailButton({
       className={cn(
         "inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[2px] border px-4 py-2 font-mono text-xs tracking-[0.04em] uppercase transition-colors duration-200",
         variant === "dark"
-          ? "border-paper/30 bg-paper/[0.04] text-paper hover:border-accent hover:text-accent"
+          ? "border-contrast-ink/30 bg-contrast-ink/[0.04] text-contrast-ink hover:border-accent hover:text-accent"
           : "border-rule-strong/35 bg-paper-elevated text-ink hover:border-ink hover:bg-paper-subtle",
         className,
       )}

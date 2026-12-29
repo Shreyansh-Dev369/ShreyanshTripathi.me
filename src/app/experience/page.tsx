@@ -43,11 +43,11 @@ export default function ExperiencePage() {
         {/* Deep carbon-ink masthead */}
         <section
           aria-labelledby="experience-page-title"
-          className="surface-dark relative overflow-x-clip border-b border-rule-dark bg-ink text-paper"
+          className="surface-dark relative overflow-x-clip border-b border-rule-dark bg-contrast text-contrast-ink"
         >
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -top-10 right-0 font-display text-[clamp(8rem,20vw,20rem)] leading-none font-bold tracking-[-0.06em] text-paper/[0.03] select-none"
+            className="pointer-events-none absolute -top-10 right-0 font-display text-[clamp(8rem,20vw,20rem)] leading-none font-bold tracking-[-0.06em] text-contrast-ink/[0.03] select-none"
           >
             MM
           </span>
@@ -62,7 +62,7 @@ export default function ExperiencePage() {
                 <span>Back to Experience</span>
               </Link>
 
-              <span className="font-mono text-[11px] tracking-[0.06em] text-paper/65 uppercase tabular-nums">
+              <span className="font-mono text-[11px] tracking-[0.06em] text-contrast-ink/65 uppercase tabular-nums">
                 Career Monograph // {exp.durationCompact}
               </span>
             </div>
@@ -70,7 +70,7 @@ export default function ExperiencePage() {
             <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
               <div className="min-w-0 lg:col-span-8">
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="inline-flex items-center border border-accent bg-accent px-2.5 py-1 font-mono text-[11px] font-medium tracking-[0.06em] text-ink uppercase">
+                  <span className="inline-flex items-center border border-accent bg-accent px-2.5 py-1 font-mono text-[11px] font-semibold tracking-[0.06em] text-accent-ink uppercase">
                     Internship Case Study
                   </span>
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.05em] text-ink-on-dark-muted uppercase">
@@ -81,7 +81,7 @@ export default function ExperiencePage() {
 
                 <h1
                   id="experience-page-title"
-                  className="mt-5 font-display text-[clamp(2.5rem,6vw,4.75rem)] leading-[0.98] font-bold tracking-[-0.04em] text-paper"
+                  className="mt-5 font-display text-[clamp(2.5rem,6vw,4.75rem)] leading-[0.98] font-bold tracking-[-0.04em] text-contrast-ink"
                 >
                   {exp.company}
                 </h1>
@@ -90,32 +90,32 @@ export default function ExperiencePage() {
                   {exp.position}
                 </p>
 
-                <p className="mt-6 max-w-[62ch] text-base leading-[1.7] text-paper/85 sm:text-[17px]">
+                <p className="mt-6 max-w-[62ch] text-base leading-[1.7] text-contrast-ink/85 sm:text-[17px]">
                   {exp.intro}
                 </p>
               </div>
 
               <div className="min-w-0 lg:col-span-4">
-                <dl className="divide-y divide-rule-dark border border-paper/20 bg-paper/[0.04] px-5 py-2 text-sm">
+                <dl className="divide-y divide-rule-dark border border-contrast-ink/20 bg-contrast-ink/[0.04] px-5 py-2 text-sm">
                   <div className="flex items-baseline justify-between gap-4 py-3">
-                    <dt className="type-meta shrink-0 text-paper/60">Duration</dt>
-                    <dd className="text-right font-medium text-paper tabular-nums">
+                    <dt className="type-meta shrink-0 text-contrast-ink/60">Duration</dt>
+                    <dd className="text-right font-medium text-contrast-ink tabular-nums">
                       {exp.duration}
                     </dd>
                   </div>
                   <div className="flex items-baseline justify-between gap-4 py-3">
-                    <dt className="type-meta shrink-0 text-paper/60">Role Type</dt>
-                    <dd className="text-right text-paper">{exp.type}</dd>
+                    <dt className="type-meta shrink-0 text-contrast-ink/60">Role Type</dt>
+                    <dd className="text-right text-contrast-ink">{exp.type}</dd>
                   </div>
                   <div className="flex items-baseline justify-between gap-4 py-3">
-                    <dt className="type-meta shrink-0 text-paper/60">Work Areas</dt>
+                    <dt className="type-meta shrink-0 text-contrast-ink/60">Work Areas</dt>
                     <dd className="font-mono text-xs text-accent tabular-nums">
                       06 Core Tracks
                     </dd>
                   </div>
                   <div className="flex items-baseline justify-between gap-4 py-3">
-                    <dt className="type-meta shrink-0 text-paper/60">Attribution</dt>
-                    <dd className="text-right text-paper/90">Individual + Team</dd>
+                    <dt className="type-meta shrink-0 text-contrast-ink/60">Attribution</dt>
+                    <dd className="text-right text-contrast-ink/90">Individual + Team</dd>
                   </div>
                 </dl>
               </div>
@@ -268,7 +268,7 @@ export default function ExperiencePage() {
                           className={cn(
                             "mt-1.5 inline-flex border px-2 py-0.5 font-mono text-[10px] tracking-[0.05em] uppercase",
                             item.scope === "Individual"
-                              ? "border-ink bg-accent/65 text-ink"
+                              ? "border-ink/30 bg-accent font-semibold text-accent-ink"
                               : "border-rule-strong/30 bg-paper-subtle text-ink-muted",
                           )}
                         >

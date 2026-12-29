@@ -1,5 +1,6 @@
 import { beyondContent } from "@/data/beyond";
 import { SectionIndex } from "@/components/ui/editorial-marks";
+import { CornerReticles } from "@/components/ui/architectural-frame";
 import { EditorialReveal } from "@/components/animations/motion-primitives";
 
 export function BeyondEngineeringSection() {
@@ -22,29 +23,32 @@ export function BeyondEngineeringSection() {
                 id="beyond-heading"
                 className="font-display text-[clamp(2.15rem,4vw,3.35rem)] leading-[1.01] font-semibold tracking-[-0.03em] text-ink"
               >
-                Beyond building <br />
-                <span className="font-medium italic">applications</span>
+                <span className="text-ink-muted">Beyond building</span>
+                <br />
+                <span className="font-semibold text-ink italic">applications.</span>
               </h2>
 
               <p className="mt-6 max-w-[46ch] text-base leading-[1.72] text-ink-muted sm:text-[17px]">
                 {beyondContent.introLead}
               </p>
 
-              {/* Single quiet butter margin note slip (max 1 per viewport) */}
-              <aside className="mt-8 border border-ink/80 bg-note/70 p-5 sm:max-w-[38ch]">
-                <p className="type-hand text-ink">{beyondContent.marginNote}</p>
-                <p className="mt-2.5 text-xs leading-relaxed text-ink/85">
+              {/* Single quiet dual-theme field note slip */}
+              <aside className="relative mt-8 border border-rule-strong/45 bg-note p-5 text-note-ink sm:max-w-[38ch]">
+                <CornerReticles />
+                <p className="type-hand">{beyondContent.marginNote}</p>
+                <p className="mt-2.5 text-xs leading-relaxed opacity-85">
                   {beyondContent.introNote}
                 </p>
               </aside>
             </div>
           </div>
 
-          {/* Right personal three-theme essay spread */}
-          <div className="min-w-0 space-y-14 lg:col-span-7">
+          {/* Right three-theme editorial cards */}
+          <div className="min-w-0 space-y-10 lg:col-span-7">
             {/* Theme 01: Open Source */}
-            <EditorialReveal className="border-t border-rule-strong pt-7">
-              <div className="flex items-baseline justify-between gap-3">
+            <EditorialReveal className="relative border border-rule bg-paper-elevated p-6 sm:p-8">
+              <CornerReticles />
+              <div className="flex items-baseline justify-between gap-3 border-b border-rule pb-3">
                 <span className="type-meta text-ink">
                   [{openSource.index}] {openSource.label}
                 </span>
@@ -53,7 +57,7 @@ export function BeyondEngineeringSection() {
                 </span>
               </div>
 
-              <h3 className="mt-3 font-display text-2xl leading-[1.15] font-semibold tracking-[-0.025em] text-ink sm:text-[1.7rem]">
+              <h3 className="mt-4 font-display text-2xl leading-[1.15] font-semibold tracking-[-0.025em] text-ink sm:text-[1.7rem]">
                 {openSource.headline}
               </h3>
 
@@ -80,12 +84,17 @@ export function BeyondEngineeringSection() {
             </EditorialReveal>
 
             {/* Theme 02: Research & Learning */}
-            <EditorialReveal delay={0.05} className="border-t border-rule-strong/30 pt-7">
-              <span className="type-meta text-ink-subtle">
-                [{researchLearning.index}] {researchLearning.label}
-              </span>
+            <EditorialReveal
+              delay={0.05}
+              className="relative border border-rule bg-paper-elevated p-6 sm:p-8"
+            >
+              <div className="border-b border-rule pb-3">
+                <span className="type-meta text-ink-subtle">
+                  [{researchLearning.index}] {researchLearning.label}
+                </span>
+              </div>
 
-              <h3 className="mt-3 font-display text-2xl leading-[1.15] font-semibold tracking-[-0.025em] text-ink sm:text-[1.7rem]">
+              <h3 className="mt-4 font-display text-2xl leading-[1.15] font-semibold tracking-[-0.025em] text-ink sm:text-[1.7rem]">
                 {researchLearning.headline}
               </h3>
 
@@ -97,7 +106,7 @@ export function BeyondEngineeringSection() {
                 {researchLearning.topics.map((topic) => (
                   <li
                     key={topic.title}
-                    className="grid grid-cols-1 gap-1.5 py-4 sm:grid-cols-12 sm:gap-4"
+                    className="grid grid-cols-1 gap-1.5 py-3.5 sm:grid-cols-12 sm:gap-4"
                   >
                     <span className="text-sm font-semibold text-ink sm:col-span-5">
                       {topic.title}
@@ -111,12 +120,17 @@ export function BeyondEngineeringSection() {
             </EditorialReveal>
 
             {/* Theme 03: Engineering Mindset */}
-            <EditorialReveal delay={0.08} className="border-t border-rule-strong/30 pt-7">
-              <span className="type-meta text-ink-subtle">
-                [{mindset.index}] {mindset.label}
-              </span>
+            <EditorialReveal
+              delay={0.08}
+              className="relative border border-rule bg-paper-elevated p-6 sm:p-8"
+            >
+              <div className="border-b border-rule pb-3">
+                <span className="type-meta text-ink-subtle">
+                  [{mindset.index}] {mindset.label}
+                </span>
+              </div>
 
-              <h3 className="mt-3 font-display text-2xl leading-[1.15] font-semibold tracking-[-0.025em] text-ink sm:text-[1.7rem]">
+              <h3 className="mt-4 font-display text-2xl leading-[1.15] font-semibold tracking-[-0.025em] text-ink sm:text-[1.7rem]">
                 {mindset.headline}
               </h3>
 
@@ -126,7 +140,10 @@ export function BeyondEngineeringSection() {
                     key={item.title}
                     className="grid grid-cols-[1.25rem_1fr] gap-3 border-b border-rule pb-4 last:border-b-0 last:pb-0"
                   >
-                    <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 bg-ink" />
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 h-1.5 w-1.5 bg-accent ring-1 ring-ink/40"
+                    />
                     <div>
                       <p className="font-display text-lg leading-[1.25] font-medium tracking-[-0.015em] text-ink">
                         {item.title}

@@ -9,12 +9,12 @@ type IndexProps = {
 export function SectionIndex({ index, label, className }: IndexProps) {
   return (
     <div className={cn("flex items-center gap-3", className)}>
-      <span className="type-meta border border-rule-strong bg-paper-elevated px-1.5 py-0.5 text-ink">
+      <span className="type-meta border border-rule-strong/60 bg-paper-elevated px-2 py-0.5 text-ink">
         {index}
       </span>
       {label ? (
         <>
-          <span className="h-px w-8 bg-rule-strong/40" aria-hidden="true" />
+          <span className="h-px w-8 bg-rule-strong/35" aria-hidden="true" />
           <span className="type-meta text-ink-subtle">{label}</span>
         </>
       ) : null}
@@ -84,14 +84,14 @@ export function LanyardClasp({ className }: { className?: string }) {
         rx="1.5"
         stroke="currentColor"
         strokeWidth="1.6"
-        fill="#ECE7DC"
+        style={{ fill: "var(--bg-paper-subtle)" }}
       />
       <path
         d="M20 8V15M14.5 15H25.5L24.5 29C24.4 30.8 22.8 32 21 32H19C17.2 32 15.6 30.8 15.5 29L14.5 15Z"
         stroke="currentColor"
         strokeWidth="1.6"
         strokeLinejoin="round"
-        fill="#FBF9F4"
+        style={{ fill: "var(--bg-paper-elevated)" }}
       />
       <circle cx="20" cy="23.5" r="2.2" fill="currentColor" />
     </svg>
