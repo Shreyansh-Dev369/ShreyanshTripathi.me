@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="10" fill="#141412" />
+  <circle cx="48" cy="18" r="7" fill="#DDF247" />
+  <text
+    x="14"
+    y="46"
+    fill="#F6F3EC"
+    font-family="system-ui, -apple-system, sans-serif"
+    font-size="30"
+    font-weight="700"
+    letter-spacing="-1.5"
+  >
+    ST
+  </text>
+</svg>
