@@ -40,7 +40,7 @@ describe("site foundation contracts", () => {
     ]);
   });
 
-  it("marks hero through beyond as live and keeps contact upcoming in Prompt 4", () => {
+  it("marks all seven homepage sections as live in Prompt 5", () => {
     expect(homepageSections.filter((s) => s.status === "live").map((s) => s.id)).toEqual([
       "hero",
       "about",
@@ -48,8 +48,8 @@ describe("site foundation contracts", () => {
       "experience",
       "arsenal",
       "beyond",
+      "contact",
     ]);
-    expect(homepageSections.find((s) => s.id === "contact")?.status).toBe("upcoming");
   });
 
   it("defines the agreed application route map including all three case studies", () => {

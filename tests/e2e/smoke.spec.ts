@@ -11,12 +11,13 @@ const viewports = [
 const routes = [
   "/",
   "/experience",
+  "/contact",
   "/projects/shreyanstripathi",
   "/projects/ageis-x",
   "/projects/nbos",
 ];
 
-test("homepage renders sections 01–06 in order with exactly three featured projects", async ({
+test("homepage renders all seven sections in order with exactly three featured projects", async ({
   page,
 }) => {
   await page.goto("/");
@@ -39,7 +40,20 @@ test("homepage renders sections 01–06 in order with exactly three featured pro
     "experience",
     "arsenal",
     "beyond",
+    "contact",
   ]);
+});
+
+test("contact page renders email fallback and honest resume status", async ({ page }) => {
+  await page.goto("/contact");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("conversation");
+  await expect(
+    page.getByRole("link", { name: /dev\.shreyansh369@gmail\.com/i }).first(),
+  ).toBeVisible();
+  await expect(page.getByText(/Resume PDF — Pending upload/i)).toBeVisible();
+  await expect(
+    page.getByText(/Online form submissions are not configured yet/i),
+  ).toBeVisible();
 });
 
 test("navigation anchors resolve to live homepage sections", async ({ page }) => {
@@ -92,7 +106,7 @@ test("experience page renders detailed Metrics Mart Infoline case study", async 
   await expect(page.getByRole("link", { name: /Back to Experience/i })).toBeVisible();
 });
 
-for (const route of routes.slice(2)) {
+for (const route of routes.slice(3)) {
   test(`case study route ${route} renders heading, diagram, and return link`, async ({
     page,
   }) => {
@@ -122,7 +136,7 @@ test("mobile navigation drawer opens and closes with Escape", async ({ page }) =
 });
 
 for (const vp of viewports) {
-  for (const target of ["/", "/experience"]) {
+  for (const target of ["/", "/experience", "/contact"]) {
     test(`no horizontal overflow at ${vp.name} on ${target}`, async ({ page }) => {
       await page.setViewportSize({ width: vp.width, height: vp.height });
       await page.goto(target);

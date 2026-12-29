@@ -11,8 +11,13 @@ Personal developer portfolio and editorial engineering monograph for **Shreyansh
 
 ## Status
 
-**Phase 1/6 — Foundation & Design System** completed.  
-Next.js App Router, TypeScript strict mode, Tailwind CSS v4 tokens, typography system, testing/CI tooling, Supabase schema draft, and architecture documentation are in place. Full homepage sections, case studies, and the contact backend follow in Prompts 2–6.
+**Phase 5/6 — Complete Portfolio Experience & Contact** completed locally (ready for final audit in Prompt 6).  
+All seven homepage sections (`Hero`, `About`, `Selected Work`, `Experience`, `Technical Arsenal`, `Beyond Engineering`, `Contact`), three project case studies, `/experience`, `/contact`, SEO metadata (`sitemap.xml`, `robots.txt`, dynamic OpenGraph image, `Person` JSON-LD), and the honest `/api/contact` backend are implemented.
+
+## Contact Form & Resume Configuration
+
+- **Supabase (`POST /api/contact`):** Run `supabase/migrations/20261229000001_create_contact_inquiries.sql` on your Supabase project (enables RLS with zero public/`anon` policies), then set server-only environment variables `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in `.env.local` and Vercel (never prefix with `NEXT_PUBLIC_`). While unset, the form stays honestly inactive with a `503 NOT_CONFIGURED` API response and directs visitors to email `dev.shreyansh369@gmail.com`.
+- **Resume Download:** Place the verified PDF resume at `public/resume/Shreyansh-Tripathi-Resume.pdf`. Until that file exists, the UI renders an honest pending-upload state instead of linking to a 404.
 
 ## Stack
 
