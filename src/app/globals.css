@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Palette — Archival Paper & Carbon Ink */
+  --color-paper: #f6f3ec;
+  --color-paper-subtle: #ece7dc;
+  --color-paper-elevated: #fbf9f4;
+  --color-ink: #141412;
+  --color-ink-muted: #52504a;
+  --color-ink-subtle: #66635b;
+  --color-ink-on-dark-muted: #b8b3a7;
+
+  /* Borders & Hairline Rules */
+  --color-rule: rgb(20 20 18 / 0.14);
+  --color-rule-strong: rgb(20 20 18 / 0.85);
+  --color-rule-dark: rgb(246 243 236 / 0.16);
+
+  /* Accent — Restrained Highlighter System */
+  --color-accent: #ddf247;
+  --color-accent-hover: #cbe030;
+  --color-note: #f4e48e;
+
+  /* Semantic Status (Forms & Case Studies) */
+  --color-status-ok: #2f5e41;
+  --color-status-warn: #8a5a12;
+  --color-status-error: #a83226;
+  --color-status-info: #2c4a63;
+
+  /* Typography — bound to next/font/google variables on <html> */
+  --font-display:
+    var(--font-bricolage), "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    var(--font-ibm-plex-sans), "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-hand: var(--font-caveat), "Caveat", cursive;
+
+  /* Architectural Radius Scale */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-pill: 9999px;
+
+  /* Motion Timing */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root {
+  color-scheme: light;
+  --container-max: 1360px;
+  --header-height: 4rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100svh;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* On deep ink contrast bands, switch focus ring to highlighter accent */
+.surface-dark :focus-visible {
+  outline-color: var(--color-accent);
+}
+
+/* Editorial Typographic Helpers */
+.type-hero {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8.2vw, 7.25rem);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+
+.type-section {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.8vw, 4.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.type-project {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+.type-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.type-hand {
+  font-family: var(--font-hand);
+  font-size: clamp(1.15rem, 1.45vw, 1.4rem);
+  line-height: 1.15;
+  font-weight: 500;
+}
+
+/* Archival Paper Surface Textures */
+.bg-paper-grid {
+  background-image:
+    linear-gradient(to right, rgb(20 20 18 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(20 20 18 / 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-ruled-paper {
+  background-image: linear-gradient(
+    to bottom,
+    transparent calc(100% - 1px),
+    rgb(20 20 18 / 0.055) 1px
+  );
+  background-size: 100% 32px;
+}
+
+/* Restrained Marker-Swipe Highlight */
+.highlighter-mark {
+  background-image: linear-gradient(
+    to top,
+    var(--color-accent) 0%,
+    var(--color-accent) 36%,
+    transparent 36%
+  );
+  padding-inline: 0.08em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.editorial-rule {
+  border-color: var(--color-rule);
+}
+
+.editorial-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+}
