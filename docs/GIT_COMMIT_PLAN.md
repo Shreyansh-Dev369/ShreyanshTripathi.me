@@ -22,15 +22,16 @@ _(Exact commit SHAs are reported in the Prompt 1 completion summary and updated 
 
 ## Planned Commit Themes (Prompts 2–6)
 
-### Prompt 2/6 — Global Shell, Hero & About (~7 commits)
+### Prompt 2/6 — Global Shell, Hero & About (8 commits — Done)
 
-- adding the header and mobile navigation
-- adding the shared footer and container layout
-- adding core buttons, rules, and annotation marks
-- building the hero section layout and headline
-- adding the hero dossier strip and visual grid
-- building the about me section
-- polishing responsive spacing and checking mobile views
+- `adding core ui buttons and editorial marks`
+- `updating site navigation data and about copy`
+- `building the portfolio navigation`
+- `adding the main hero section`
+- `working on the about section`
+- `adding the page footer and custom favicon`
+- `updating tests for the new homepage sections`
+- `updating roadmap progress notes`
 
 ### Prompt 3/6 — Homepage Sections 03–07 (~8 commits)
 
