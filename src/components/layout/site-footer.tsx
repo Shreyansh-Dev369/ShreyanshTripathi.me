@@ -2,8 +2,8 @@ import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/data/site";
 
 /**
- * Quiet editorial colophon acting as a clean boundary until Prompt 3 builds
- * Sections 03–07 (Selected Work, Experience, Technical Arsenal, Beyond, Contact).
+ * Quiet editorial colophon acting as a clean boundary until Prompt 5 builds
+ * Section 07 (Contact) and /contact.
  */
 export function SiteFooter() {
   return (
@@ -17,9 +17,7 @@ export function SiteFooter() {
           <span className="font-mono text-xs text-ink-subtle">{siteConfig.domain}</span>
         </div>
 
-        <p className="type-meta text-ink-subtle">
-          Experience, technical arsenal &amp; contact sections coming next
-        </p>
+        <p className="type-meta text-ink-subtle">Contact section coming next</p>
 
         <div className="flex flex-wrap items-center gap-5 text-sm">
           <a

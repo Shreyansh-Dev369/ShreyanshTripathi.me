@@ -16,6 +16,7 @@ export function Header() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const isProjectPage = pathname.startsWith("/projects");
+  const isExperiencePage = pathname.startsWith("/experience");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string>("hero");
@@ -50,7 +51,7 @@ export function Header() {
         const top = visible[0]?.target.id;
         if (top) setActiveId(top);
       },
-      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] },
+      { rootMargin: "-20% 0px -60% 0px", threshold: [0, 0.1, 0.25, 0.5] },
     );
 
     targets.forEach((el) => observer.observe(el));
@@ -103,12 +104,13 @@ export function Header() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-6 lg:flex"
+          className="hidden items-center gap-4 lg:flex xl:gap-6"
         >
           {desktopNavSections.map((section) => {
             const isActive =
               (isHome && activeId === section.id) ||
-              (isProjectPage && section.id === "work");
+              (isProjectPage && section.id === "work") ||
+              (isExperiencePage && section.id === "experience");
 
             if (section.status === "upcoming") {
               return (
@@ -133,7 +135,7 @@ export function Header() {
                 href={isHome ? `#${section.id}` : `/#${section.id}`}
                 aria-current={isActive ? "true" : undefined}
                 className={cn(
-                  "group relative inline-flex min-h-[40px] items-center gap-1.5 text-[13px] font-medium transition-colors",
+                  "group relative inline-flex min-h-[40px] items-center gap-1.5 text-[13px] font-medium whitespace-nowrap transition-colors",
                   isActive ? "text-ink" : "text-ink-muted hover:text-ink",
                 )}
               >
@@ -206,7 +208,8 @@ export function Header() {
                     if (section.status === "live") {
                       const isCurrent =
                         (isHome && activeId === section.id) ||
-                        (isProjectPage && section.id === "work");
+                        (isProjectPage && section.id === "work") ||
+                        (isExperiencePage && section.id === "experience");
                       return (
                         <li key={section.id}>
                           <a

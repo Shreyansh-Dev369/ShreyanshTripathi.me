@@ -3,6 +3,9 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { HeroSection } from "@/components/sections/hero-section";
 import { AboutSection } from "@/components/sections/about-section";
 import { SelectedWorkSection } from "@/components/sections/selected-work-section";
+import { ExperienceSection } from "@/components/sections/experience-section";
+import { TechnicalArsenalSection } from "@/components/sections/technical-arsenal-section";
+import { BeyondEngineeringSection } from "@/components/sections/beyond-engineering-section";
 
 export default function HomePage() {
   return (
@@ -12,6 +15,9 @@ export default function HomePage() {
         <HeroSection />
         <AboutSection />
         <SelectedWorkSection />
+        <ExperienceSection />
+        <TechnicalArsenalSection />
+        <BeyondEngineeringSection />
       </main>
       <SiteFooter />
     </>
