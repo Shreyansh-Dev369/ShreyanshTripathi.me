@@ -18,33 +18,62 @@ export const siteConfig: SiteConfig = {
 };
 
 export const homepageSections: readonly SectionSpec[] = [
-  { index: "01", id: "hero", label: "Hero", targetPrompt: "Prompt 2" },
-  { index: "02", id: "about", label: "About Me", targetPrompt: "Prompt 2" },
+  {
+    index: "01",
+    id: "hero",
+    label: "Hero",
+    navLabel: "Index",
+    status: "live",
+    targetPrompt: "Prompt 2",
+  },
+  {
+    index: "02",
+    id: "about",
+    label: "About Me",
+    navLabel: "About",
+    status: "live",
+    targetPrompt: "Prompt 2",
+  },
   {
     index: "03",
     id: "work",
     label: "Selected Work (3 Projects)",
+    navLabel: "Work",
+    status: "upcoming",
     targetPrompt: "Prompt 3",
   },
   {
     index: "04",
     id: "experience",
     label: "Experience — Metrics Mart Infoline",
+    navLabel: "Experience",
+    status: "upcoming",
     targetPrompt: "Prompt 3",
   },
   {
     index: "05",
     id: "arsenal",
     label: "Technical Arsenal",
+    navLabel: "Arsenal",
+    status: "upcoming",
     targetPrompt: "Prompt 3",
   },
   {
     index: "06",
     id: "beyond",
     label: "Beyond Engineering",
+    navLabel: "Beyond",
+    status: "upcoming",
     targetPrompt: "Prompt 3",
   },
-  { index: "07", id: "contact", label: "Contact", targetPrompt: "Prompt 3" },
+  {
+    index: "07",
+    id: "contact",
+    label: "Contact",
+    navLabel: "Contact",
+    status: "upcoming",
+    targetPrompt: "Prompt 3",
+  },
 ];
 
 export const plannedRoutes: readonly RouteItem[] = [

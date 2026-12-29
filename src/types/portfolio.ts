@@ -4,10 +4,14 @@ export type RouteItem = {
   description: string;
 };
 
+export type SectionStatus = "live" | "upcoming";
+
 export type SectionSpec = {
   index: string;
   id: string;
   label: string;
+  navLabel: string;
+  status: SectionStatus;
   targetPrompt: string;
 };
 
