@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { cn, formatIndex, isSafeExternalUrl } from "@/lib/utils";
 import { homepageSections, plannedRoutes } from "@/data/site";
 import { aboutSnapshot, engineeringPrinciples, heroDossierRows } from "@/data/about";
+import { getAdjacentProjects, getProjectBySlug, projects } from "@/data/projects";
 
 describe("utils", () => {
   it("merges Tailwind classes cleanly", () => {
@@ -36,22 +37,66 @@ describe("site foundation contracts", () => {
     ]);
   });
 
-  it("marks only hero and about as live in Prompt 2", () => {
+  it("marks hero, about, and work as live in Prompt 3", () => {
     expect(homepageSections.filter((s) => s.status === "live").map((s) => s.id)).toEqual([
       "hero",
       "about",
+      "work",
     ]);
   });
 
-  it("defines the agreed application route map", () => {
+  it("defines the agreed application route map including all three case studies", () => {
     expect(plannedRoutes.map((r) => r.href)).toEqual([
       "/",
       "/about",
+      "/projects/shreyanstripathi",
       "/projects/ageis-x",
       "/projects/nbos",
       "/experience",
       "/contact",
     ]);
+  });
+});
+
+describe("selected work and case study contracts", () => {
+  it("exposes exactly three featured projects in the agreed order", () => {
+    expect(projects).toHaveLength(3);
+    expect(projects.map((p) => p.slug)).toEqual(["shreyanstripathi", "ageis-x", "nbos"]);
+    expect(projects.map((p) => p.href)).toEqual([
+      "/projects/shreyanstripathi",
+      "/projects/ageis-x",
+      "/projects/nbos",
+    ]);
+  });
+
+  it("cycles adjacent project navigation cleanly", () => {
+    const ageis = getAdjacentProjects("ageis-x");
+    expect(ageis.previous.slug).toBe("shreyanstripathi");
+    expect(ageis.next.slug).toBe("nbos");
+
+    const portfolio = getAdjacentProjects("shreyanstripathi");
+    expect(portfolio.previous.slug).toBe("nbos");
+    expect(portfolio.next.slug).toBe("ageis-x");
+  });
+
+  it("distinguishes NBOS planned V2 items from implemented modules", () => {
+    const nbos = getProjectBySlug("nbos");
+    expect(nbos).toBeDefined();
+    const plannedNames = nbos?.statusMatrix
+      .filter((row) => row.status === "planned")
+      .map((row) => row.name)
+      .join(" ");
+    expect(plannedNames).toMatch(/HRMS/i);
+    expect(plannedNames).toMatch(/ML Forecasting/i);
+  });
+
+  it("contextualizes AgeIS-X evaluation metrics honestly", () => {
+    const ageis = getProjectBySlug("ageis-x");
+    expect(ageis).toBeDefined();
+    const serialized = JSON.stringify(ageis?.highlights);
+    expect(serialized).toContain("95.20%");
+    expect(serialized).toContain("0.9909");
+    expect(serialized).toMatch(/domain-disjoint/i);
   });
 });
 

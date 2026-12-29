@@ -8,7 +8,9 @@ const viewports = [
   { name: "large-1920", width: 1920, height: 1080 },
 ];
 
-test("navigation, hero, and about sections render with semantic landmarks", async ({
+const routes = ["/", "/projects/shreyanstripathi", "/projects/ageis-x", "/projects/nbos"];
+
+test("homepage renders navigation, hero, about, and exactly three projects", async ({
   page,
 }) => {
   await page.goto("/");
@@ -17,11 +19,24 @@ test("navigation, hero, and about sections render with semantic landmarks", asyn
   await expect(page.getByRole("banner")).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Shreyansh");
   await expect(page.locator("#about")).toBeVisible();
-  await expect(
-    page.getByRole("heading", { name: /Building with clear intent/i }),
-  ).toBeVisible();
-  await expect(page.getByRole("link", { name: /Explore selected work/i })).toBeVisible();
+  await expect(page.locator("#work article")).toHaveCount(3);
+  await expect(page.getByRole("heading", { name: "ShreyanshTripathi.me" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "AgeIS-X" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "NBOS" })).toBeVisible();
 });
+
+for (const route of routes.slice(1)) {
+  test(`case study route ${route} renders heading, diagram, and return link`, async ({
+    page,
+  }) => {
+    await page.goto(route);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.locator("figure svg")).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: /Back to Selected Work/i }),
+    ).toBeVisible();
+  });
+}
 
 test("mobile navigation drawer opens and closes with Escape", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -39,7 +54,7 @@ test("mobile navigation drawer opens and closes with Escape", async ({ page }) =
 });
 
 for (const vp of viewports) {
-  test(`no horizontal overflow at ${vp.name}`, async ({ page }) => {
+  test(`no horizontal overflow at ${vp.name} on homepage`, async ({ page }) => {
     await page.setViewportSize({ width: vp.width, height: vp.height });
     await page.goto("/");
 

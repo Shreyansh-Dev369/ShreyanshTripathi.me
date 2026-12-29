@@ -33,16 +33,17 @@ _(Exact commit SHAs are reported in the Prompt 1 completion summary and updated 
 - `updating tests for the new homepage sections`
 - `updating roadmap progress notes`
 
-### Prompt 3/6 — Homepage Sections 03–07 (~8 commits)
+### Prompt 3/6 — Selected Work & Project Case Studies (9 commits — Done)
 
-- adding typed project, skill, and experience data
-- building the folder-tab project card layout
-- adding the three selected work dossiers
-- building the metrics mart experience band
-- building the technical arsenal index table
-- adding the beyond engineering section
-- building the homepage contact colophon
-- reviewing homepage flow and section spacing
+- `adding structured data for all three projects`
+- `creating bespoke project visuals and diagrams`
+- `adding the selected work section`
+- `updating navigation and hero links for selected work`
+- `building reusable case study layout and navigation`
+- `showcasing my portfolio project`
+- `building the ageis-x case study`
+- `building the nbos case study`
+- `updating tests and roadmap for selected work`
 
 ### Prompt 4/6 — Case Studies & Motion (~8 commits)
 
