@@ -61,3 +61,27 @@ export function HeroEntrance({ children, className, delay = 0 }: Omit<RevealProp
     </motion.div>
   );
 }
+
+/**
+ * Subtle scroll-linked horizontal rule draw using transform scaleX only.
+ */
+export function EditorialRuleDraw({ className }: { className?: string }) {
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return (
+      <div aria-hidden="true" className={`h-px w-full bg-rule ${className ?? ""}`} />
+    );
+  }
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      initial={{ scaleX: 0 }}
+      whileInView={{ scaleX: 1 }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.65, ease: EDITORIAL_EASE }}
+      className={`h-px w-full origin-left bg-rule-strong/30 ${className ?? ""}`}
+    />
+  );
+}
