@@ -81,6 +81,7 @@ describe("resume & SEO contracts", () => {
     const entries = sitemap();
     expect(entries.map((e) => e.url)).toEqual([
       "https://shreyanshtripathi.me",
+      "https://shreyanshtripathi.me/about",
       "https://shreyanshtripathi.me/experience",
       "https://shreyanshtripathi.me/projects/shreyanstripathi",
       "https://shreyanshtripathi.me/projects/ageis-x",

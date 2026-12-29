@@ -10,6 +10,7 @@ const viewports = [
 
 const routes = [
   "/",
+  "/about",
   "/experience",
   "/contact",
   "/projects/shreyanstripathi",
@@ -106,7 +107,17 @@ test("experience page renders detailed Metrics Mart Infoline case study", async 
   await expect(page.getByRole("link", { name: /Back to Experience/i })).toBeVisible();
 });
 
-for (const route of routes.slice(3)) {
+test("about route and custom 404 page render cleanly", async ({ page }) => {
+  await page.goto("/about");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Shreyansh");
+  await expect(page.getByRole("link", { name: /internship case study/i })).toBeVisible();
+
+  const res = await page.goto("/non-existent-route-check");
+  expect(res?.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Page not found");
+});
+
+for (const route of routes.slice(4)) {
   test(`case study route ${route} renders heading, diagram, and return link`, async ({
     page,
   }) => {
@@ -136,7 +147,7 @@ test("mobile navigation drawer opens and closes with Escape", async ({ page }) =
 });
 
 for (const vp of viewports) {
-  for (const target of ["/", "/experience", "/contact"]) {
+  for (const target of ["/", "/about", "/experience", "/contact"]) {
     test(`no horizontal overflow at ${vp.name} on ${target}`, async ({ page }) => {
       await page.setViewportSize({ width: vp.width, height: vp.height });
       await page.goto(target);
