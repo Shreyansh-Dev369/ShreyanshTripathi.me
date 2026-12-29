@@ -10,6 +10,17 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: `${metricsMartExperience.company} — Experience Case Study`,
   description: `Detailed internship case study covering ${metricsMartExperience.company} (${metricsMartExperience.duration}), ${metricsMartExperience.position}, systems contributed to, technologies, challenges, and engineering takeaways.`,
+  alternates: { canonical: "/experience" },
+  openGraph: {
+    title: `${metricsMartExperience.company} — Experience Case Study`,
+    description: `${metricsMartExperience.position} (${metricsMartExperience.duration}), ${metricsMartExperience.location}.`,
+    url: "https://shreyanshtripathi.me/experience",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${metricsMartExperience.company} — Experience Case Study`,
+    description: `${metricsMartExperience.position} (${metricsMartExperience.duration}).`,
+  },
 };
 
 const tocItems = [

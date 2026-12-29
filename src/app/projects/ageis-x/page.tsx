@@ -10,6 +10,21 @@ export const metadata: Metadata = {
   description:
     project?.shortDescription ??
     "AI-assisted cybersecurity and phishing detection platform case study.",
+  alternates: { canonical: "/projects/ageis-x" },
+  openGraph: {
+    title: `${project?.title ?? "AgeIS-X"} — Case Study`,
+    description:
+      project?.shortDescription ??
+      "AI-assisted cybersecurity and phishing detection platform case study.",
+    url: "https://shreyanshtripathi.me/projects/ageis-x",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${project?.title ?? "AgeIS-X"} — Case Study`,
+    description:
+      project?.shortDescription ??
+      "AI-assisted cybersecurity and phishing detection platform case study.",
+  },
 };
 
 export default function AgeisXCaseStudyPage() {

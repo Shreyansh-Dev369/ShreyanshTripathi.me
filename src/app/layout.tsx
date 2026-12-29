@@ -47,6 +47,13 @@ export const metadata: Metadata = {
   description: siteConfig.positioning,
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -60,6 +67,21 @@ export const metadata: Metadata = {
     title: `${siteConfig.name} — ${siteConfig.role}`,
     description: siteConfig.positioning,
   },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: siteConfig.name,
+  url: siteConfig.url,
+  jobTitle: siteConfig.role,
+  email: `mailto:${siteConfig.email}`,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Mumbai",
+    addressCountry: "IN",
+  },
+  sameAs: [siteConfig.links.github, siteConfig.links.linkedin],
 };
 
 export const viewport: Viewport = {
@@ -78,6 +100,10 @@ export default function RootLayout({
       className={`${bricolage.variable} ${ibmPlexSans.variable} ${jetbrainsMono.variable} ${caveat.variable}`}
     >
       <body className="font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <PortfolioMotionProvider>
           <SkipLink />
           {children}

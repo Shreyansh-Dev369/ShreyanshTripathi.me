@@ -10,6 +10,21 @@ export const metadata: Metadata = {
   description:
     project?.shortDescription ??
     "Design system, Next.js architecture, and engineering philosophy behind ShreyanshTripathi.me.",
+  alternates: { canonical: "/projects/shreyanstripathi" },
+  openGraph: {
+    title: `${project?.title ?? "ShreyanshTripathi.me"} — Case Study`,
+    description:
+      project?.shortDescription ??
+      "Design system, Next.js architecture, and engineering philosophy behind ShreyanshTripathi.me.",
+    url: "https://shreyanshtripathi.me/projects/shreyanstripathi",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${project?.title ?? "ShreyanshTripathi.me"} — Case Study`,
+    description:
+      project?.shortDescription ??
+      "Design system, Next.js architecture, and engineering philosophy behind ShreyanshTripathi.me.",
+  },
 };
 
 export default function PortfolioCaseStudyPage() {

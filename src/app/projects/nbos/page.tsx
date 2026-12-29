@@ -10,6 +10,21 @@ export const metadata: Metadata = {
   description:
     project?.shortDescription ??
     "Narayana Business Operating System — modular multi-tenant AI platform case study.",
+  alternates: { canonical: "/projects/nbos" },
+  openGraph: {
+    title: `${project?.title ?? "NBOS"} — Case Study`,
+    description:
+      project?.shortDescription ??
+      "Narayana Business Operating System — modular multi-tenant AI platform case study.",
+    url: "https://shreyanshtripathi.me/projects/nbos",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${project?.title ?? "NBOS"} — Case Study`,
+    description:
+      project?.shortDescription ??
+      "Narayana Business Operating System — modular multi-tenant AI platform case study.",
+  },
 };
 
 export default function NbosCaseStudyPage() {
