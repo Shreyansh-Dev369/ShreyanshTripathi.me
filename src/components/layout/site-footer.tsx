@@ -1,49 +1,118 @@
-import { ArrowUpRight } from "lucide-react";
-import { siteConfig } from "@/data/site";
+import Link from "next/link";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { homepageSections, siteConfig } from "@/data/site";
 
-/**
- * Quiet editorial colophon acting as a clean boundary until Prompt 5 builds
- * Section 07 (Contact) and /contact.
- */
 export function SiteFooter() {
+  const year = new Date().getFullYear();
+
   return (
     <footer className="bg-paper-subtle/60">
-      <div className="editorial-container flex flex-col gap-6 px-5 py-8 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-muted">
-          <span className="font-medium text-ink">{siteConfig.name}</span>
-          <span aria-hidden="true" className="text-rule-strong/40">
-            /
-          </span>
-          <span className="font-mono text-xs text-ink-subtle">{siteConfig.domain}</span>
+      <div className="editorial-container px-5 py-12 sm:px-8 lg:px-12 lg:py-14">
+        <div className="grid grid-cols-1 gap-10 border-b border-rule pb-10 md:grid-cols-12">
+          {/* Identity colophon */}
+          <div className="md:col-span-5">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2.5 text-ink hover:opacity-80"
+            >
+              <span
+                aria-hidden="true"
+                className="inline-block h-2.5 w-2.5 rounded-full bg-accent ring-1 ring-ink"
+              />
+              <span className="font-display text-lg font-semibold tracking-[-0.02em]">
+                {siteConfig.name}
+              </span>
+            </Link>
+            <p className="mt-3 max-w-[38ch] text-sm leading-relaxed text-ink-muted">
+              {siteConfig.role} based in {siteConfig.location}. Building intelligent
+              systems, backend services, and web software with honest engineering craft.
+            </p>
+            <p className="mt-3 font-mono text-[11px] tracking-[0.04em] text-ink-subtle">
+              {siteConfig.domain}
+            </p>
+          </div>
+
+          {/* Section index links */}
+          <div className="md:col-span-4">
+            <p className="type-meta mb-3 text-ink-subtle">Index (01–07)</p>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
+              {homepageSections.map((section) => (
+                <li key={section.id}>
+                  <Link
+                    href={`/#${section.id}`}
+                    className="inline-flex min-h-[36px] items-center gap-1.5 text-ink-muted transition-colors hover:text-ink"
+                  >
+                    <span className="font-mono text-[10px] text-ink-subtle">
+                      {section.index}
+                    </span>
+                    <span>{section.navLabel}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Verified external & page links */}
+          <div className="md:col-span-3">
+            <p className="type-meta mb-3 text-ink-subtle">Channels</p>
+            <ul className="space-y-1 text-sm">
+              <li>
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className="inline-flex min-h-[36px] items-center gap-1.5 text-ink-muted transition-colors hover:text-ink"
+                >
+                  <span>Email</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={siteConfig.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 text-ink-muted transition-colors hover:text-ink"
+                >
+                  <span>GitHub</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={siteConfig.links.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 text-ink-muted transition-colors hover:text-ink"
+                >
+                  <span>LinkedIn</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <Link
+                  href="/experience"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 text-ink-muted transition-colors hover:text-ink"
+                >
+                  <span>Experience Case Study</span>
+                </Link>
+              </li>
+            </ul>
+          </div>
         </div>
 
-        <p className="type-meta text-ink-subtle">Contact section coming next</p>
+        <div className="flex flex-col gap-4 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="type-meta text-ink-subtle">
+            © {year} {siteConfig.name} · Next.js App Router
+          </p>
 
-        <div className="flex flex-wrap items-center gap-5 text-sm">
           <a
-            href={`mailto:${siteConfig.email}`}
-            className="inline-flex min-h-[36px] items-center gap-1 text-ink-muted transition-colors hover:text-ink"
+            href="#hero"
+            className="group inline-flex min-h-[36px] items-center gap-1.5 font-mono text-[11px] tracking-[0.06em] text-ink-muted uppercase transition-colors hover:text-ink"
           >
-            <span>Email</span>
-            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-          </a>
-          <a
-            href={siteConfig.links.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[36px] items-center gap-1 text-ink-muted transition-colors hover:text-ink"
-          >
-            <span>GitHub</span>
-            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-          </a>
-          <a
-            href={siteConfig.links.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[36px] items-center gap-1 text-ink-muted transition-colors hover:text-ink"
-          >
-            <span>LinkedIn</span>
-            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+            <span>Back to top</span>
+            <ArrowUp
+              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
           </a>
         </div>
       </div>

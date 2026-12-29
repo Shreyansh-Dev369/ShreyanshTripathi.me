@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { heroDisciplines } from "@/data/about";
 import { siteConfig } from "@/data/site";
 import { buttonVariants } from "@/components/ui/button";
@@ -88,18 +88,14 @@ export function HeroSection() {
                 </a>
 
                 <a
-                  href={`mailto:${siteConfig.email}`}
+                  href="#contact"
                   className={cn(
                     buttonVariants({ variant: "secondary", size: "lg" }),
                     "w-full justify-between sm:w-auto sm:justify-center",
                   )}
                 >
                   <span>Contact me</span>
-                  <ArrowUpRight
-                    className="h-4 w-4"
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                  />
+                  <ArrowDown className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                 </a>
 
                 <a

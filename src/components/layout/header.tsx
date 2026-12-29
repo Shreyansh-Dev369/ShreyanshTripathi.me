@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { homepageSections, siteConfig } from "@/data/site";
+import { ScrollProgressRail } from "@/components/animations/scroll-progress-rail";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -17,6 +18,7 @@ export function Header() {
   const isHome = pathname === "/";
   const isProjectPage = pathname.startsWith("/projects");
   const isExperiencePage = pathname.startsWith("/experience");
+  const isContactPage = pathname.startsWith("/contact");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string>("hero");
@@ -156,12 +158,19 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2.5">
-          {/* Points to mailto until Section 07 (#contact) lands in Prompt 3 */}
           <a
-            href={`mailto:${siteConfig.email}`}
-            aria-label={`Contact ${siteConfig.name} via email`}
+            href={
+              isHome ? "#contact" : isContactPage ? "#contact-page-title" : "/#contact"
+            }
+            aria-label={`Jump to contact section`}
             className={cn(
-              buttonVariants({ variant: "primary", size: "pill" }),
+              buttonVariants({
+                variant:
+                  isContactPage || (isHome && activeId === "contact")
+                    ? "accent"
+                    : "primary",
+                size: "pill",
+              }),
               "hidden sm:inline-flex",
             )}
           >
@@ -203,13 +212,13 @@ export function Header() {
                 <p className="type-meta mb-4 text-ink-subtle">Homepage Index (01–07)</p>
                 <ol className="divide-y divide-rule border-y border-rule">
                   {homepageSections.map((section) => {
-                    const isContact = section.id === "contact";
+                    const isCurrent =
+                      (isHome && activeId === section.id) ||
+                      (isProjectPage && section.id === "work") ||
+                      (isExperiencePage && section.id === "experience") ||
+                      (isContactPage && section.id === "contact");
 
                     if (section.status === "live") {
-                      const isCurrent =
-                        (isHome && activeId === section.id) ||
-                        (isProjectPage && section.id === "work") ||
-                        (isExperiencePage && section.id === "experience");
                       return (
                         <li key={section.id}>
                           <a
@@ -233,31 +242,6 @@ export function Header() {
                             ) : (
                               <span className="type-meta text-ink-subtle">Jump</span>
                             )}
-                          </a>
-                        </li>
-                      );
-                    }
-
-                    if (isContact) {
-                      return (
-                        <li key={section.id}>
-                          <a
-                            href={`mailto:${siteConfig.email}`}
-                            onClick={closeMenu}
-                            className="flex min-h-[56px] items-center justify-between gap-4 py-3 text-ink transition-colors hover:text-ink-muted"
-                          >
-                            <span className="flex items-baseline gap-4">
-                              <span className="type-meta text-ink-subtle">
-                                [{section.index}]
-                              </span>
-                              <span className="font-display text-2xl font-semibold tracking-[-0.02em]">
-                                {section.navLabel}
-                              </span>
-                            </span>
-                            <span className="inline-flex items-center gap-1 font-mono text-[11px] text-ink uppercase">
-                              Email
-                              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                            </span>
                           </a>
                         </li>
                       );
@@ -321,6 +305,7 @@ export function Header() {
           </motion.nav>
         ) : null}
       </AnimatePresence>
+      <ScrollProgressRail />
     </header>
   );
 }

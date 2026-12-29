@@ -71,7 +71,7 @@ export const homepageSections: readonly SectionSpec[] = [
     id: "contact",
     label: "Contact",
     navLabel: "Contact",
-    status: "upcoming",
+    status: "live",
     targetPrompt: "Prompt 5",
   },
 ];

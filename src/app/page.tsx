@@ -6,6 +6,7 @@ import { SelectedWorkSection } from "@/components/sections/selected-work-section
 import { ExperienceSection } from "@/components/sections/experience-section";
 import { TechnicalArsenalSection } from "@/components/sections/technical-arsenal-section";
 import { BeyondEngineeringSection } from "@/components/sections/beyond-engineering-section";
+import { ContactSection } from "@/components/sections/contact-section";
 
 export default function HomePage() {
   return (
@@ -18,6 +19,7 @@ export default function HomePage() {
         <ExperienceSection />
         <TechnicalArsenalSection />
         <BeyondEngineeringSection />
+        <ContactSection />
       </main>
       <SiteFooter />
     </>
