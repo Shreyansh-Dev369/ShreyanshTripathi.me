@@ -39,7 +39,7 @@ export const homepageSections: readonly SectionSpec[] = [
     id: "work",
     label: "Selected Work (3 Projects)",
     navLabel: "Work",
-    status: "upcoming",
+    status: "live",
     targetPrompt: "Prompt 3",
   },
   {
@@ -79,6 +79,11 @@ export const homepageSections: readonly SectionSpec[] = [
 export const plannedRoutes: readonly RouteItem[] = [
   { href: "/", label: "Homepage", description: "All seven editorial sections" },
   { href: "/about", label: "About", description: "Extended bio and philosophy" },
+  {
+    href: "/projects/shreyanstripathi",
+    label: "Portfolio Case Study",
+    description: "Editorial monograph & architecture",
+  },
   {
     href: "/projects/ageis-x",
     label: "AgeIS-X Case Study",

@@ -76,23 +76,15 @@ export function HeroSection() {
             {/* Primary & secondary CTAs */}
             <HeroEntrance delay={0.18}>
               <div className="mt-8 flex flex-wrap items-center gap-3.5 sm:mt-10">
-                {/* Switch href to "#work" once Selected Work lands in Prompt 3 */}
                 <a
-                  href={siteConfig.links.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Explore selected work on GitHub (opens in a new tab)"
+                  href="#work"
                   className={cn(
                     buttonVariants({ variant: "primary", size: "lg" }),
                     "w-full justify-between sm:w-auto sm:justify-center",
                   )}
                 >
                   <span>Explore selected work</span>
-                  <ArrowUpRight
-                    className="h-4 w-4"
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                  />
+                  <ArrowDown className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                 </a>
 
                 <a

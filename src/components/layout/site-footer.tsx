@@ -18,7 +18,7 @@ export function SiteFooter() {
         </div>
 
         <p className="type-meta text-ink-subtle">
-          Selected work, experience &amp; contact sections coming next
+          Experience, technical arsenal &amp; contact sections coming next
         </p>
 
         <div className="flex flex-wrap items-center gap-5 text-sm">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { homepageSections, siteConfig } from "@/data/site";
@@ -12,6 +13,9 @@ const desktopNavSections = homepageSections.filter(
 );
 
 export function Header() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const isProjectPage = pathname.startsWith("/projects");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string>("hero");
@@ -28,6 +32,8 @@ export function Header() {
   }, []);
 
   useEffect(() => {
+    if (!isHome) return;
+
     const liveIds = homepageSections.filter((s) => s.status === "live").map((s) => s.id);
 
     const targets = liveIds
@@ -49,7 +55,7 @@ export function Header() {
 
     targets.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [isHome]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -82,7 +88,7 @@ export function Header() {
     >
       <div className="editorial-container flex h-full items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
         <a
-          href="#hero"
+          href={isHome ? "#hero" : "/#hero"}
           onClick={closeMenu}
           className="group inline-flex min-h-[44px] items-center gap-2.5 text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
         >
@@ -100,7 +106,9 @@ export function Header() {
           className="hidden items-center gap-6 lg:flex"
         >
           {desktopNavSections.map((section) => {
-            const isActive = activeId === section.id;
+            const isActive =
+              (isHome && activeId === section.id) ||
+              (isProjectPage && section.id === "work");
 
             if (section.status === "upcoming") {
               return (
@@ -122,7 +130,7 @@ export function Header() {
             return (
               <a
                 key={section.id}
-                href={`#${section.id}`}
+                href={isHome ? `#${section.id}` : `/#${section.id}`}
                 aria-current={isActive ? "true" : undefined}
                 className={cn(
                   "group relative inline-flex min-h-[40px] items-center gap-1.5 text-[13px] font-medium transition-colors",
@@ -196,12 +204,15 @@ export function Header() {
                     const isContact = section.id === "contact";
 
                     if (section.status === "live") {
+                      const isCurrent =
+                        (isHome && activeId === section.id) ||
+                        (isProjectPage && section.id === "work");
                       return (
                         <li key={section.id}>
                           <a
-                            href={`#${section.id}`}
+                            href={isHome ? `#${section.id}` : `/#${section.id}`}
                             onClick={closeMenu}
-                            aria-current={activeId === section.id ? "true" : undefined}
+                            aria-current={isCurrent ? "true" : undefined}
                             className="flex min-h-[56px] items-center justify-between gap-4 py-3 text-ink transition-colors hover:text-ink-muted"
                           >
                             <span className="flex items-baseline gap-4">
@@ -212,7 +223,7 @@ export function Header() {
                                 {section.navLabel}
                               </span>
                             </span>
-                            {activeId === section.id ? (
+                            {isCurrent ? (
                               <span className="type-meta bg-accent px-1.5 py-0.5 text-ink">
                                 Here
                               </span>
