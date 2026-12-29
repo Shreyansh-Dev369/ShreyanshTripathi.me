@@ -132,16 +132,18 @@ ShreyanshTripathi.me/
 
 ## 6. Supabase Integration Strategy (Prompt 5)
 
-Supabase PostgreSQL is scoped **strictly** to the contact form (`contact_inquiries`) — no authentication, no user accounts, no dashboard bloat.
+Supabase PostgreSQL is scoped **strictly** to the contact form (`contact_inquiries`) — no authentication, no user accounts, no dashboard bloat. Because there is no user session or cookie state, `@supabase/ssr` is intentionally omitted; `@supabase/supabase-js` alone handles server-side inserts.
 
 ### Security Model
 
-- **RLS enabled** on `public.contact_inquiries` with **no** public `SELECT`, `INSERT`, `UPDATE`, or `DELETE` policies for the `anon` role.
+- **RLS enabled + grants revoked** on `public.contact_inquiries` (`20261229000001_create_contact_inquiries.sql` and `20261229000002_harden_contact_inquiries_rls.sql`), with explicit restrictive deny policies for `SELECT`, `INSERT`, `UPDATE`, and `DELETE` for both `anon` and `authenticated` roles.
+- **No direct browser inserts:** `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` is reserved in `.env.example` for future low-privilege client features only, and is never granted insert rights on `contact_inquiries`, preventing direct PostgREST callers from bypassing server protections.
 - Form submissions go exclusively through Next.js `POST /api/contact`, which:
-  1. Validates payload with Zod (name, email, subject/topic, message, optional honeypot field).
-  2. Applies lightweight rate limiting / abuse checks.
-  3. Initializes a **server-only** Supabase client using `SUPABASE_SERVICE_ROLE_KEY` (never prefixed with `NEXT_PUBLIC_`, never imported in any Client Component).
-  4. Inserts the row and returns a sanitized JSON acknowledgment.
+  1. Checks `Content-Type`, same-origin `Origin`, per-IP rate limiting (in-memory best-effort per instance; pair with platform WAF if traffic grows), and max body size (`16 KB`).
+  2. Sanitizes plain-text inputs (control/bidi character removal, line-break and whitespace normalization) and validates with Zod matching database `CHECK` constraints.
+  3. Applies silent honeypot (`website`) and minimum fill-time (`startedAt`) spam guards.
+  4. Initializes a **server-only** Supabase client using `NEXT_PUBLIC_SUPABASE_URL` (or legacy `SUPABASE_URL`) and `SUPABASE_SECRET_KEY` (or legacy `SUPABASE_SERVICE_ROLE_KEY`) — never prefixed with `NEXT_PUBLIC_`, never imported in any Client Component.
+  5. Inserts the row without `.select()` and returns a sanitized JSON acknowledgment with `Cache-Control: no-store`.
 - Environment variables are documented in `.env.example` with empty placeholder values. Actual secrets live only in `.env.local` (gitignored) and Vercel Project Environment Variables.
 
 ---

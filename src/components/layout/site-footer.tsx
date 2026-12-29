@@ -105,7 +105,7 @@ export function SiteFooter() {
           </p>
 
           <a
-            href="#hero"
+            href="#top"
             className="group inline-flex min-h-[36px] items-center gap-1.5 font-mono text-[11px] tracking-[0.06em] text-ink-muted uppercase transition-colors hover:text-ink"
           >
             <span>Back to top</span>

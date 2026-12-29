@@ -169,19 +169,28 @@ export default function ContactPage() {
                         <code className="font-mono text-xs [overflow-wrap:anywhere] text-ink">
                           supabase/migrations/20261229000001_create_contact_inquiries.sql
                         </code>{" "}
+                        and{" "}
+                        <code className="font-mono text-xs [overflow-wrap:anywhere] text-ink">
+                          supabase/migrations/20261229000002_harden_contact_inquiries_rls.sql
+                        </code>{" "}
                         on your Supabase project.
                       </li>
                       <li>
-                        2. Set server-only environment variables{" "}
+                        2. Set{" "}
                         <code className="font-mono text-xs [overflow-wrap:anywhere] text-ink">
-                          SUPABASE_URL
+                          NEXT_PUBLIC_SUPABASE_URL
                         </code>{" "}
-                        and{" "}
+                        and server-only{" "}
+                        <code className="font-mono text-xs [overflow-wrap:anywhere] text-ink">
+                          SUPABASE_SECRET_KEY
+                        </code>{" "}
+                        (or legacy{" "}
                         <code className="font-mono text-xs [overflow-wrap:anywhere] text-ink">
                           SUPABASE_SERVICE_ROLE_KEY
-                        </code>{" "}
-                        in <code className="font-mono text-xs text-ink">.env.local</code>{" "}
-                        and Vercel (never prefix with{" "}
+                        </code>
+                        ) in{" "}
+                        <code className="font-mono text-xs text-ink">.env.local</code> and
+                        Vercel (never prefix secret keys with{" "}
                         <code className="font-mono text-xs text-ink">NEXT_PUBLIC_</code>).
                       </li>
                       <li>3. Rebuild or redeploy to activate form submissions.</li>

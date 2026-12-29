@@ -45,16 +45,27 @@ test("homepage renders all seven sections in order with exactly three featured p
   ]);
 });
 
-test("contact page renders email fallback and honest resume status", async ({ page }) => {
+test("contact page renders active contact form or fallback and downloadable resume PDF", async ({
+  page,
+}) => {
   await page.goto("/contact");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("conversation");
   await expect(
     page.getByRole("link", { name: /dev\.shreyansh369@gmail\.com/i }).first(),
   ).toBeVisible();
-  await expect(page.getByText(/Resume PDF — Pending upload/i)).toBeVisible();
-  await expect(
-    page.getByText(/Online form submissions are not configured yet/i),
-  ).toBeVisible();
+
+  const resumeLink = page.getByRole("link", { name: /Download Resume \(PDF\)/i });
+  await expect(resumeLink).toBeVisible();
+  await expect(resumeLink).toHaveAttribute(
+    "href",
+    "/resume/Shreyansh-Tripathi-Resume.pdf",
+  );
+
+  const activeBadge = page.getByText("Active", { exact: true });
+  const fallbackNotice = page.getByText(
+    /Online form submissions are not configured yet/i,
+  );
+  await expect(activeBadge.or(fallbackNotice)).toBeVisible();
 });
 
 test("navigation anchors resolve to live homepage sections", async ({ page }) => {

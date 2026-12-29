@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
-import { contactSchema, type ContactApiResponse } from "@/lib/contact-schema";
+import {
+  contactSchema,
+  sanitizeContactPayload,
+  type ContactApiResponse,
+} from "@/lib/contact-schema";
 import {
   createContactSupabaseClient,
   isContactFormConfigured,
@@ -11,16 +15,28 @@ export const runtime = "nodejs";
 const MAX_BODY_BYTES = 16_384;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
+const MIN_FORM_FILL_MS = 1_500;
+const CLOCK_SKEW_TOLERANCE_MS = 2_000;
 
 const ipBuckets = new Map<string, number[]>();
 
-function isRateLimited(ip: string, now: number): boolean {
+type RateLimitResult = {
+  limited: boolean;
+  retryAfterSeconds: number;
+};
+
+function checkRateLimit(ip: string, now: number): RateLimitResult {
   const cutoff = now - RATE_LIMIT_WINDOW_MS;
   const recent = (ipBuckets.get(ip) ?? []).filter((ts) => ts > cutoff);
 
   if (recent.length >= RATE_LIMIT_MAX_REQUESTS) {
     ipBuckets.set(ip, recent);
-    return true;
+    const oldest = recent[0] ?? now;
+    const retryAfterSeconds = Math.max(
+      1,
+      Math.ceil((oldest + RATE_LIMIT_WINDOW_MS - now) / 1000),
+    );
+    return { limited: true, retryAfterSeconds };
   }
 
   recent.push(now);
@@ -34,7 +50,7 @@ function isRateLimited(ip: string, now: number): boolean {
     }
   }
 
-  return false;
+  return { limited: false, retryAfterSeconds: 0 };
 }
 
 function getClientIp(request: Request): string {
@@ -43,13 +59,58 @@ function getClientIp(request: Request): string {
     const first = forwarded.split(",")[0]?.trim();
     if (first) return first;
   }
+  const vercelForwarded = request.headers.get("x-vercel-forwarded-for");
+  if (vercelForwarded) {
+    const first = vercelForwarded.split(",")[0]?.trim();
+    if (first) return first;
+  }
   return request.headers.get("x-real-ip")?.trim() || "unknown";
 }
 
-function jsonResponse(body: ContactApiResponse, status: number) {
+function isAllowedOrigin(request: Request): boolean {
+  const originHeader = request.headers.get("origin");
+  if (!originHeader) return true;
+
+  let originHost: string;
+  try {
+    originHost = new URL(originHeader).host.toLowerCase();
+  } catch {
+    return false;
+  }
+
+  const allowedHosts = new Set<string>();
+  const requestHost = request.headers.get("host")?.trim().toLowerCase();
+  if (requestHost) allowedHosts.add(requestHost);
+
+  try {
+    allowedHosts.add(new URL(request.url).host.toLowerCase());
+  } catch {
+    // Ignore malformed request URLs and rely on header/config hosts.
+  }
+
+  const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (configuredSiteUrl) {
+    try {
+      allowedHosts.add(new URL(configuredSiteUrl).host.toLowerCase());
+    } catch {
+      // Ignore invalid configured site URL.
+    }
+  }
+
+  return allowedHosts.has(originHost);
+}
+
+function jsonResponse(
+  body: ContactApiResponse,
+  status: number,
+  extraHeaders?: Record<string, string>,
+) {
   return NextResponse.json(body, {
     status,
-    headers: { "Cache-Control": "no-store" },
+    headers: {
+      "Cache-Control": "no-store",
+      ...extraHeaders,
+    },
   });
 }
 
@@ -65,7 +126,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const contentType = request.headers.get("content-type") ?? "";
+  const contentType = request.headers.get("content-type")?.toLowerCase() ?? "";
   if (!contentType.includes("application/json")) {
     return jsonResponse(
       {
@@ -77,7 +138,20 @@ export async function POST(request: Request) {
     );
   }
 
-  if (isRateLimited(getClientIp(request), Date.now())) {
+  if (!isAllowedOrigin(request)) {
+    return jsonResponse(
+      {
+        ok: false,
+        code: "INVALID_ORIGIN",
+        error: "Cross-origin submissions are not permitted.",
+      },
+      403,
+    );
+  }
+
+  const now = Date.now();
+  const rateLimit = checkRateLimit(getClientIp(request), now);
+  if (rateLimit.limited) {
     return jsonResponse(
       {
         ok: false,
@@ -85,6 +159,7 @@ export async function POST(request: Request) {
         error: `Too many messages sent recently. Please try again shortly or email ${siteConfig.email}.`,
       },
       429,
+      { "Retry-After": String(rateLimit.retryAfterSeconds) },
     );
   }
 
@@ -113,7 +188,8 @@ export async function POST(request: Request) {
     );
   }
 
-  const parsed = contactSchema.safeParse(rawPayload);
+  const sanitizedPayload = sanitizeContactPayload(rawPayload);
+  const parsed = contactSchema.safeParse(sanitizedPayload);
   if (!parsed.success) {
     const fieldErrors: Record<string, string> = {};
     for (const issue of parsed.error.issues) {
@@ -134,8 +210,16 @@ export async function POST(request: Request) {
   }
 
   // Silently ignore bot submissions that fill the hidden honeypot field.
-  if (parsed.data.website && parsed.data.website.trim().length > 0) {
+  if (parsed.data.website && parsed.data.website.length > 0) {
     return jsonResponse({ ok: true, message: "Message received." }, 200);
+  }
+
+  // Silently ignore instant automated submissions when client timing is provided.
+  if (typeof parsed.data.startedAt === "number") {
+    const elapsedMs = now - parsed.data.startedAt;
+    if (elapsedMs >= -CLOCK_SKEW_TOLERANCE_MS && elapsedMs < MIN_FORM_FILL_MS) {
+      return jsonResponse({ ok: true, message: "Message received." }, 200);
+    }
   }
 
   const supabase = createContactSupabaseClient();
@@ -158,6 +242,7 @@ export async function POST(request: Request) {
   });
 
   if (error) {
+    console.error("[api/contact] insert failed", { code: error.code });
     return jsonResponse(
       {
         ok: false,

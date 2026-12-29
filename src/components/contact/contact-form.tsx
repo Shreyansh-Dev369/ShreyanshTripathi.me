@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -35,12 +35,14 @@ const inputBaseClasses =
 
 export function ContactForm({ isConfigured, compact = false }: ContactFormProps) {
   const [submitState, setSubmitState] = useState<SubmitState>({ kind: "idle" });
+  const [formCycle, setFormCycle] = useState(0);
 
   const {
     register,
     handleSubmit,
     reset,
     setError,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
@@ -50,8 +52,13 @@ export function ContactForm({ isConfigured, compact = false }: ContactFormProps)
       subject: "",
       message: "",
       website: "",
+      startedAt: undefined,
     },
   });
+
+  useEffect(() => {
+    setValue("startedAt", Date.now(), { shouldDirty: false, shouldTouch: false });
+  }, [setValue, formCycle]);
 
   async function onSubmit(values: ContactFormValues) {
     if (!isConfigured) return;
@@ -91,6 +98,7 @@ export function ContactForm({ isConfigured, compact = false }: ContactFormProps)
 
       setSubmitState({ kind: "success", message: data.message });
       reset();
+      setFormCycle((cycle) => cycle + 1);
     } catch {
       setSubmitState({
         kind: "error",
@@ -133,11 +141,11 @@ export function ContactForm({ isConfigured, compact = false }: ContactFormProps)
               To avoid dropping messages silently, the form below stays inactive until
               server-side Supabase credentials (
               <code className="font-mono text-xs [overflow-wrap:anywhere]">
-                SUPABASE_URL
+                NEXT_PUBLIC_SUPABASE_URL
               </code>{" "}
               and{" "}
               <code className="font-mono text-xs [overflow-wrap:anywhere]">
-                SUPABASE_SERVICE_ROLE_KEY
+                SUPABASE_SECRET_KEY
               </code>
               ) are set. Please reach out directly via email below.
             </p>
@@ -159,6 +167,7 @@ export function ContactForm({ isConfigured, compact = false }: ContactFormProps)
         onSubmit={handleSubmit(onSubmit)}
         noValidate
         aria-label="Contact message form"
+        aria-busy={isSubmitting}
         className="mt-6 space-y-5"
       >
         {/* Hidden honeypot field */}
@@ -280,6 +289,7 @@ export function ContactForm({ isConfigured, compact = false }: ContactFormProps)
         {submitState.kind === "success" ? (
           <div
             role="status"
+            aria-live="polite"
             className="flex items-start gap-2.5 border border-status-ok/40 bg-status-ok/10 p-3.5 text-sm text-status-ok"
           >
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
