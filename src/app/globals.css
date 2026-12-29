@@ -54,6 +54,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
   background-color: var(--color-paper);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
@@ -147,10 +148,10 @@ body {
   background-image: linear-gradient(
     to top,
     var(--color-accent) 0%,
-    var(--color-accent) 36%,
-    transparent 36%
+    var(--color-accent) 32%,
+    transparent 32%
   );
-  padding-inline: 0.08em;
+  padding-inline: 0.06em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
