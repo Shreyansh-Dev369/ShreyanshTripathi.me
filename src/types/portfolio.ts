@@ -15,20 +15,62 @@ export type SectionSpec = {
   targetPrompt: string;
 };
 
-export type ProjectSlug = "shreyanshtripathi-me" | "ageis-x" | "nbos";
+export type ProjectSlug = "shreyanstripathi" | "ageis-x" | "nbos";
+
+export type ImplementationStatus = "implemented" | "partial" | "planned";
+
+export type ProjectTheme = "editorial" | "cyber" | "modular";
 
 export type ProjectSummary = {
   index: "01" | "02" | "03";
   slug: ProjectSlug;
+  href: `/projects/${ProjectSlug}`;
   title: string;
-  subtitle: string;
+  fullName: string;
+  category: string;
+  role: string;
   year: string;
-  status: string;
-  summary: string;
+  statusLabel: string;
+  theme: ProjectTheme;
+  shortDescription: string;
   stack: readonly string[];
   repoUrl: string;
   liveUrl?: string;
-  caseStudyHref?: string;
+};
+
+export type CaseStudySection = {
+  id: string;
+  index: string;
+  title: string;
+  paragraphs: readonly string[];
+  bullets?: readonly string[];
+  callout?: {
+    label: string;
+    body: string;
+  };
+};
+
+export type StatusMatrixItem = {
+  name: string;
+  scope: string;
+  status: ImplementationStatus;
+  note: string;
+};
+
+export type MetricFact = {
+  label: string;
+  value: string;
+  context: string;
+};
+
+export type ProjectCaseStudy = ProjectSummary & {
+  overview: string;
+  repoStatusNote: string;
+  highlights: readonly MetricFact[];
+  sections: readonly CaseStudySection[];
+  statusMatrixTitle: string;
+  statusMatrix: readonly StatusMatrixItem[];
+  limitations: readonly string[];
 };
 
 export type SkillCategoryKey =
